@@ -409,7 +409,7 @@ body.cursor-on, body.cursor-on a, body.cursor-on button, body.cursor-on summary,
 
 /* ---------- MOMENTS WALL ---------- */
 .moments{background:var(--cream);overflow:hidden}
-.wall{position:relative;height:1040px;border-radius:30px;background:var(--paper);border:1px solid var(--line);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;overflow:hidden}
+.wall{position:relative;height:1370px;border-radius:30px;background:var(--paper);border:1px solid var(--line);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;overflow:hidden}
 .wall-hint{position:absolute;left:24px;top:20px;font-family:var(--mono);font-size:11px;color:var(--muted);z-index:1}
 .polaroid{position:absolute;width:250px;background:#fff;padding:14px 14px 18px;border-radius:6px;box-shadow:0 18px 30px -18px rgba(21,19,15,.45),0 1px 0 rgba(0,0,0,.05);user-select:none;touch-action:none;transition:box-shadow .25s}
 .polaroid.dragging{box-shadow:0 40px 60px -20px rgba(21,19,15,.5);z-index:50}
@@ -724,7 +724,7 @@ dialog .toast{z-index:2147482500}
         </div>
         <div class="pbox-contents">
           IN THE BOX: <b>1</b> product brain · <b>4.5+</b> yrs experience<br>
-          <b>23</b> projects · <b>7</b> publications · <b>0</b> invented metrics<br>
+          <b>27</b> projects · <b>7</b> publications · <b>0</b> invented metrics<br>
           Batteries not required. Curiosity included.
         </div>
         <div class="barcode" id="barcode" aria-hidden="true"></div>
@@ -1057,7 +1057,7 @@ window.PORTFOLIO = {
     { n: 120, pre: '~', suf: 'h', label: 'Admin saved / month', note: 'Farmken · project-reported' },
     { n: 1000, suf: '+', label: 'Learners taught', note: 'aged 8 to 71, across 11 countries' },
     { n: 7, suf: '', label: 'Publications', note: 'journals, chapters, conferences' },
-    { n: 23, suf: '', label: 'Projects & case studies', note: 'shipped, researched, prototyped' }
+    { n: 27, suf: '', label: 'Projects & case studies', note: 'shipped, researched, prototyped' }
   ],
   bigStat: { from: 78, to: 96, label: 'Controller uptime, Smart Joules', note: 'Improved over my time on the reliability team' },
 
@@ -1413,7 +1413,63 @@ window.PORTFOLIO = {
       hook:'It was the wiring. It is usually the wiring.',
       tradeoffs:['Breadboards are great for learning and terrible for permanence.'],
       nextSteps:['Document each build with a wiring diagram and code.'],
-      link:null, caveat:'Teaching and learning prototypes.' }
+      link:null, caveat:'Teaching and learning prototypes.' },
+    { id:'notebooks', num:'24', c:'#ffd23d', category:'DATA NOTEBOOKS', group:['engineering'], feature:false,
+      title:'Eight datasets, many questions', short:'Exploratory analysis in Python: London housing, Zomato, Amazon-style orders, COVID-19 and more.',
+      display:'Python Data Notebooks', type:'Exploratory data analysis · Public code', year:'2020–2021', role:'Independent learning',
+      lead:'Where the data habit started, with the code left public.',
+      problem:'The fastest way to learn data analysis is to ask real datasets awkward questions.',
+      process:['Checked data types, missing values and summaries before drawing conclusions.','Used pandas for cleaning and filtering, with Matplotlib and Seaborn for charts.','Pulled restaurant data from the Zomato API to compare Delhi NCR with the rest of India.'],
+      solution:['London housing and e-commerce purchases','Zomato restaurants and PUBG match data','COVID-19, police stops, cars and weather'],
+      outcome:[{figure:'8',label:'public repositories'},{figure:'Python',label:'pandas throughout'}],
+      stack:['Python','pandas','NumPy','Matplotlib','Seaborn','Jupyter','APIs'],
+      insight:'Check for missing values before you check for meaning.',
+      hook:'It started with one CSV. It always does.',
+      tradeoffs:['These are learning notebooks: good for method, not polished reports.'],
+      nextSteps:['Rework the strongest one with a clear question and a short written conclusion.'],
+      link:'https://github.com/cyberspace-simran?tab=repositories', linkLabel:'Browse the code ↗', caveat:'Early learning projects on practice and public datasets.' },
+    { id:'designthinking', num:'25', c:'#7be0b0', category:'MSC COURSEWORK', group:['product','ai'], feature:false,
+      title:'Design thinking, from oil tanks to wellness apps', short:'Smart-home energy in Northern Ireland, then why people stop using health apps.',
+      display:'Design Thinking with AI', type:'User research · MSc coursework', year:'2026', role:'Researcher & concept designer (coursework)',
+      lead:'Two everyday problems, studied before being solved.',
+      problem:'Oil heating, prepayment meters and tenancy limits make “just get a smart thermostat” poor advice for many NI homes. Wellness apps have a different problem: people download them, then drift away.',
+      process:['Researched oil heating, keypad prepayment, smart-meter constraints and tenant affordability.','Compared options including connected thermostats and oil monitoring.','Moved on to wellness-app engagement, using user research and app reviews to study drop-off.'],
+      solution:['A view of which energy options suit which homes','Barriers behind health-app drop-off'],
+      outcome:[{figure:'2',label:'problem spaces explored'}],
+      stack:['Design thinking','User research','Review analysis','Affordability'],
+      insight:'Context decides whether a clever solution is a useful one.',
+      hook:'The smart thermostat had not met the oil tank.',
+      tradeoffs:['Technology that needs a landlord’s permission is not really a tenant’s choice.'],
+      nextSteps:['Test the strongest concept with the people it is meant for.'],
+      link:null, caveat:'Coursework exploration; no product was launched.' },
+    { id:'qwen', num:'26', c:'#c9b8ff', category:'AI EXPERIMENT', group:['ai','engineering'], feature:false,
+      title:'The voice assistant that needed a moment', short:'A Qwen-based voice assistant that taught me a lot about latency.',
+      display:'Qwen Voice Assistant', type:'Applied LLM exploration', year:'2026', role:'Independent experiment',
+      lead:'A good answer that arrives late feels like a bad answer.',
+      problem:'Voice raises expectations: a pause people accept in chat feels broken in conversation.',
+      process:['Prototyped a voice assistant around a Qwen model.','Tested it in conversation and noted the slow responses.'],
+      solution:['Working experiment','First-hand view of latency as a usability problem'],
+      outcome:[{figure:'Latency',label:'the main lesson'}],
+      stack:['Qwen','Voice interface','LLM integration','Usability'],
+      insight:'In voice products, speed is part of the answer.',
+      hook:'It was thinking. We were all thinking.',
+      tradeoffs:['A more capable model can still make a worse conversation.'],
+      nextSteps:['Measure response time by stage and try a smaller model.'],
+      link:null, caveat:'Experiment only; no benchmark results are claimed.' },
+    { id:'timezone', num:'27', c:'#9fd6ff', category:'PRODUCT CONCEPT', group:['product'], feature:false,
+      title:'Time Zone Overlap Scheduler', short:'Finding the hours when everyone is awake, and reasonably cheerful.',
+      display:'Time Zone Scheduler', type:'Utility concept', year:'2024', role:'Independent concept',
+      lead:'A small tool for international teams.',
+      problem:'Finding a fair meeting time across several time zones takes more messages than the meeting deserves.',
+      process:['Mapped the constraints for distributed teams and international users.','Worked through the logic for finding shared hours.'],
+      solution:['Scheduling concept that surfaces workable overlap'],
+      outcome:[{figure:'Concept',label:'overlap logic explored'}],
+      stack:['Product design','Scheduling logic','Remote teams'],
+      insight:'Small utilities win by removing one annoying step.',
+      hook:'Someone is always joining from tomorrow.',
+      tradeoffs:['The mathematically best slot may still be unfair to the same person every week.'],
+      nextSteps:['Test a rule that rotates the inconvenient slot.'],
+      link:null, caveat:'Independent concept.' }
   ],
 
   roles: [
@@ -1428,7 +1484,7 @@ window.PORTFOLIO = {
       title:'Turning “we just do it this way” into <em>acceptance criteria.</em>',
       pitch:'Engineering background, product habits. I map how work really happens, find where it breaks, and translate it into requirements developers can build and testers can check.',
       proofs:[['01','Mapped cold-storage workflows (lots, gatepasses, chambers, invoices) into requirements and journeys at Farmken.'],['02','Triaged incidents across software, network, device and site layers at Smart Joules, then routed them to the right owner.'],['03','Wrote epics, acceptance criteria and a six-sprint plan for the Vidur AI document assistant.']],
-      projects:['farmken','joules','vidur','walmart'],
+      projects:['farmken','joules','walmart','notebooks','vidur'],
       scan:['Process mapping & gap analysis','Reads logs, APIs and SQL','Requirements devs and testers can use','Stakeholder interviews','Python, Power BI and Excel'],
       verdict:'Strong match' },
     { id:'pm', tab:'IT Project / Digital Transformation',
@@ -1449,17 +1505,19 @@ window.PORTFOLIO = {
 
   releases: [
     { ver:'v4.5', dates:'Jan 2026 — Jan 2027 (expected)', title:'MSc Artificial Intelligence in Business', place:'Queen’s University Belfast',
-      notes:[['new','Responsible AI, explainability and human-in-the-loop design (MSc research on 307,511 records).'],['new','Scored 86% in the Technology for Good capstone.'],['new','Building n8n automations and voice agent prototypes.'],['new','Guest session on AI for international business; three Belfast hackathons: Hack to the Future, SheBuilds × Lovable and Break the Pattern.'],['known','Still asks “what problem are we solving?” five times. Considered a feature.']] },
+      notes:[['new','Responsible AI, explainability and human-in-the-loop design (MSc research on 307,511 records).'],['new','Scored 86% in the Technology for Good capstone.'],['new','Modules: AI in Business & Society; Technology for Good; Design Thinking with AI; Generative AI & Business Intelligence; Strategy, Change & Analytics; AI Entrepreneurship & Consulting; AI Frontiers; Ethical Business Decisions; Employability Skills.'],['new','Building n8n automations and voice agent prototypes.'],['new','Guest session on AI for international business; three Belfast hackathons: Hack to the Future, SheBuilds × Lovable and Break the Pattern.'],['known','Still asks “what problem are we solving?” five times. Considered a feature.']] },
     { ver:'v4.0', dates:'Oct 2023 — Dec 2025', title:'Product Developer (product management responsibilities)', place:'Farmken Ventures · B2B SaaS, 0→1',
       notes:[['new','Owned discovery, PRDs, roadmap, demos and releases for a cold-storage operations platform.'],['imp','32% fewer billing errors, 37% fewer stock errors, ~120 admin hours saved a month (project-reported).'],['new','Ran workshops, demos and UAT for five client organisations.'],['new','Hands-on with Python, Django, AWS and integrations, so engineering conversations go faster.'],['fix','Replaced handwritten registers with dashboards. The registers have retired with dignity.']] },
     { ver:'v3.0', dates:'Jan 2022 — Mar 2023', title:'Associate Software Engineer', place:'Smart Joules · IoT reliability',
       notes:[['imp','Controller uptime from 78% to 96% across 37 sites and 530+ controllers.'],['imp','MODBUS TCP/IP polling time cut by roughly 50–55%; error resolution about 35% faster.'],['new','Remote updates over AWS with roughly 98% success, so fewer trips to site.'],['fix','Turned recurring firefighting into documented, prioritised fixes in Jira.']] },
-    { ver:'v2.x', dates:'2018 — now', title:'Coding & AI Educator', place:'Hello Learner (2021) and independent teaching',
-      notes:[['new','Teach Python, data science, generative AI, vibe coding and AI fundamentals; 1,000+ learners aged 8 to 71 across 11 countries.'],['new','Added generative AI and vibe coding classes: helping learners build real things with AI tools, and understand what the tools are actually doing.'],['new','5.0/5 across 43 Fiverr reviews, from clients in nine countries.'],['new','Trained 49 teachers across India to run online coding classes during COVID-19.'],['new','Prepared learners for the PCEP Python exam, and adapted lessons for learners with ADHD and autism.'],['imp','Learned to explain complex ideas simply. If a 12-year-old follows the logic, so will a SteerCo.']] },
+    { ver:'v2.x', dates:'2016 — now', title:'Coding & AI Educator', place:'Independent teaching · Hello Learner (2021) · Tree House Education (2022) · Shrishti Tutorials (2016–2019)',
+      notes:[['new','Teach Python, data science, generative AI, vibe coding and AI fundamentals; 1,000+ learners aged 8 to 71 across 11 countries.'],['new','Added generative AI and vibe coding classes: helping learners build real things with AI tools, and understand what the tools are actually doing.'],['imp','Hello Learner: reported learner engagement up by about 40% through hands-on, project-led lessons.'],['new','Tree House Education: teaching assistant. Shrishti Tutorials: tutored small groups of 10–12 pupils in Classes 6–10.'],['new','5.0/5 across 43 Fiverr reviews, from clients in nine countries.'],['new','Trained 49 teachers across India to run online coding classes during COVID-19.'],['new','Prepared learners for the PCEP Python exam, and adapted lessons for learners with ADHD and autism.'],['imp','Learned to explain complex ideas simply. If a 12-year-old follows the logic, so will a SteerCo.']] },
     { ver:'v1.0', dates:'Jun — Jul 2019', title:'Research Intern', place:'Indian Institute of Technology Kharagpur',
       notes:[['new','Prototyped a NodeMCU sensor system for monitoring fruit quality on overseas shipments.']] },
+    { ver:'v0.5', dates:'Jan — Aug 2018', title:'Early internships', place:'Infotech Solutions · Biswajit Sarkar & Co.',
+      notes:[['new','Web Developer Intern, Infotech Solutions (Jun–Aug): responsive pages, forms and dashboards in HTML, CSS and JavaScript.'],['new','Technical Content Writing Intern, Biswajit Sarkar & Co. (Jan–Feb): turned patents, trademarks and legal tech into readable articles.']] },
     { ver:'v0.1', dates:'2016 — 2020', title:'B.Tech Computer Science & Engineering', place:'Amity University Kolkata',
-      notes:[['new','10/10 final-semester SGPA; led a five-person IoT capstone graded 10/10.'],['new','Seven research publications; first place at the Algomind Young Entrepreneur Summit.'],['new','Selected from 200+ ideas for a state-level IoT/ML incubation programme.']] }
+      notes:[['new','10/10 final-semester SGPA; led a five-person IoT capstone graded 10/10.'],['new','Taught peers to code: helped lecturers run remedial sessions, and led a class of up to 37 students.'],['new','Seven research publications; first place at the Algomind Young Entrepreneur Summit.'],['new','Selected from 200+ ideas for a state-level IoT/ML incubation programme.']] }
   ],
 
   publications: [
@@ -1473,6 +1531,8 @@ window.PORTFOLIO = {
   ],
 
   moments: [
+    {big:'CWT', date:'Oct 2026 – Mar 2027', tag:'VOLUNTEERING', c:'#d6ff3d', name:'Connect With Tech', detail:'Volunteering with the programme through to March 2027.'},
+    {big:'FRA', date:'In progress', tag:'AWARD', c:'#ffb39a', name:'Future Ready Award', detail:'Working towards it through employability and volunteering activities.'},
     {big:'Dec', date:'Dec 2026', tag:'VOLUNTEERING', c:'#7be0b0', name:'Northern Ireland Raspberry Jam', detail:'Ten hours helping learners with Python, LED matrices and micro:bit robot art in Belfast.'},
     {big:'NIDC', date:'Nov 2026', tag:'CONFERENCE', c:'#9fd6ff', name:'NI Developer Conference', detail:'Came home with notes on AI reliability, rapid prototyping and testing first.'},
     {big:'Nov', date:'Nov 2026', tag:'SPEAKING', c:'#ff4f1f', name:'Guest session: AI for international business', detail:'Invited to run an interactive session for pre-master’s students at QUB International Study Centre.'},
@@ -1480,6 +1540,7 @@ window.PORTFOLIO = {
     {big:'Mar', date:'Mar 2026', tag:'HACKATHON', c:'#ffb39a', name:'StyleIN · SheBuilds × Lovable', detail:'Fashion discovery and virtual try-on, prototyped against the clock.'},
     {big:'Feb', date:'Feb 2026', tag:'HACKATHON', c:'#ff8fb1', name:'DIAGNO · Hack to the Future', detail:'Preventative-health concept with a triage dashboard at Ulster University.'},
     {big:'AI', date:'2026', tag:'AI ETHICS', c:'#c9b8ff', name:'Minority Report panel', detail:'Panel discussion on AI, surveillance and data privacy.'},
+    {big:'2019', date:'Jun 2019', tag:'WRITING', c:'#7be0b0', name:'How will automation affect jobs?', detail:'A LinkedIn article on automation and changing work, written well before my AI degree.'},
     {big:'#1', date:'2019–20', tag:'PITCH', c:'#d6ff3d', name:'First place · Young Entrepreneur Summit', detail:'Won a product-pitch challenge at Algomind, Amity University Kolkata.'},
     {big:'200+', date:'Earlier', tag:'INCUBATION', c:'#9fd6ff', name:'Picked from 200+ ideas', detail:'Selected for a state-level IoT and ML innovation incubation programme.'},
     {big:'49', date:'COVID-19 era', tag:'TEACHER TRAINING', c:'#ffd23d', name:'49 teachers, 10 sessions', detail:'Helped teachers across India move their coding classes online.'},
@@ -1499,6 +1560,11 @@ window.PORTFOLIO = {
     {b:'CSM', s:'Certified ScrumMaster<br>Sept 2024'},
     {b:'PM', s:'NextLeap Product<br>Management Fellowship'},
     {b:'DS', s:'Data Science Programme<br>IIIT-B / upGrad'},
+    {b:'99.2%', s:'Introduction to Python<br>Coding Ninjas'},
+    {b:'98.34%', s:'Data Science &amp; ML<br>Coding Ninjas'},
+    {b:'91.1%', s:'Data Structures &amp; Algorithms<br>in Python · Coding Ninjas'},
+    {b:'UD', s:'Fintech Product<br>Management · Udemy'},
+    {b:'UD', s:'SaaS Product<br>Management · Udemy'},
     {b:'P2', s:'PRINCE2 Foundation<br>in progress', pending:true}
   ],
 
@@ -1801,7 +1867,7 @@ function pubs(){
 }
 
 /* ---------------- MOMENTS WALL ---------------- */
-const SPOTS=[[3,7],[27,5],[52,8],[76,6],[5,38],[29,35],[54,39],[77,36],[3,69],[28,66],[52,70],[76,67]];
+const SPOTS=[[3,5],[27,4],[52,6],[76,5],[5,28],[29,26],[54,29],[77,27],[3,51],[28,49],[52,52],[76,50],[15,74],[40,73],[65,75]];
 function wall(){
   const w=$('#wall');
   w.insertAdjacentHTML('beforeend',D.moments.map(m=>`<article class="polaroid" data-drag data-cursor="DRAG" style="--c:${m.c}"><div class="pol-top"><b>${esc(m.big)}</b><span>${esc(m.tag)}</span></div><h4>${esc(m.name)}</h4><p>${esc(m.detail)}</p><small>${esc(m.date)}</small></article>`).join(''));

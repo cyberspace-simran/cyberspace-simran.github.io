@@ -44,8 +44,9 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 | **32%** fewer billing errors | Farmken · B2B SaaS, 0→1 |
 | **78% → 96%** controller uptime | Smart Joules · 530+ IoT controllers, 37 sites |
 | **~120 h** admin saved per month | Farmken · project-reported |
-| **1,000+** learners taught | Python, data science, generative AI, vibe coding |
-| **6** publications | IoT, optimisation, healthcare, ML |
+| **1,000+** learners taught | Aged 8 to 71, across 11 countries |
+| **5.0/5** from 43 reviews | Fiverr teaching clients |
+| **7** publications | IoT, optimisation, healthcare, ML |
 | **0.2615** PR-AUC | MSc research · explainable credit-risk triage |
 
 ---
@@ -59,9 +60,9 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 | 🎞️ **Key features** | Headline projects you scroll through sideways, each opening a full case study |
 | 🎯 **Which Simran do you need?** | Pick the role you're hiring for and get the evidence plus a (tongue-in-cheek) compatibility scan |
 | 📝 **Release notes** | My career as version history, from v0.1 to v4.5 |
-| 📚 **Extended library** | Teardowns, AI concepts, engineering labs and one deliberately wild fintech idea |
-| 🔬 **Research** | Human-in-the-loop ML, plus six publications |
-| 📌 **Moments wall** | Hackathons, talks and pitches on cards you can drag around |
+| 📚 **Extended library** | Teardowns, AI agents, data analysis, engineering labs and one deliberately wild fintech idea |
+| 🔬 **Research** | Human-in-the-loop ML, plus seven publications |
+| 📌 **Moments wall** | Hackathons, volunteering, talks and pitches on cards you can drag around |
 | 🦆 **Stress test** | Throw a workplace problem at me, or consult the rubber duck |
 | 🐛 **FAQ & known issues** | Recruiter questions answered, plus a very honest bug list |
 | 🧾 **Checkout** | Add me to your team. Total due today: one conversation |

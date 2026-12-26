@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Simran Kumari","jobTitle":"Product Manager","address":{"@type":"PostalAddress","addressLocality":"Belfast","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Queen's University Belfast"},{"@type":"CollegeOrUniversity","name":"Amity University Kolkata"}],"sameAs":["https://www.linkedin.com/in/simran-techie"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Simran Kumari","jobTitle":"Product Manager","address":{"@type":"PostalAddress","addressLocality":"Belfast","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Queen's University Belfast"},{"@type":"CollegeOrUniversity","name":"Amity University Kolkata"}],"sameAs":["https://www.linkedin.com/in/simran-techie","https://github.com/cyberspace-simran"]}</script>
 <style>
 :root{
   --cream:#f2ede4;--paper:#fbf8f2;--ink:#15130f;--ink2:#1f1c17;--ink3:#2b2720;
@@ -409,7 +409,7 @@ body.cursor-on, body.cursor-on a, body.cursor-on button, body.cursor-on summary,
 
 /* ---------- MOMENTS WALL ---------- */
 .moments{background:var(--cream);overflow:hidden}
-.wall{position:relative;height:720px;border-radius:30px;background:var(--paper);border:1px solid var(--line);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;overflow:hidden}
+.wall{position:relative;height:1040px;border-radius:30px;background:var(--paper);border:1px solid var(--line);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;overflow:hidden}
 .wall-hint{position:absolute;left:24px;top:20px;font-family:var(--mono);font-size:11px;color:var(--muted);z-index:1}
 .polaroid{position:absolute;width:250px;background:#fff;padding:14px 14px 18px;border-radius:6px;box-shadow:0 18px 30px -18px rgba(21,19,15,.45),0 1px 0 rgba(0,0,0,.05);user-select:none;touch-action:none;transition:box-shadow .25s}
 .polaroid.dragging{box-shadow:0 40px 60px -20px rgba(21,19,15,.5);z-index:50}
@@ -475,7 +475,7 @@ body.cursor-on, body.cursor-on a, body.cursor-on button, body.cursor-on summary,
 
 /* ---------- TOOLKIT ---------- */
 .toolkit{background:var(--cream)}
-.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tool-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .tool-group{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .4s var(--ease)}
 .tool-group:hover{transform:translateY(-6px)}
 .tool-group h3{font-size:20px;font-weight:800;letter-spacing:-.04em;margin:0 0 16px;display:flex;justify-content:space-between}
@@ -594,6 +594,7 @@ dialog .toast{z-index:2147482500}
 @media (max-width:1100px){
   .nav{display:none}
   .lib-grid,.tool-grid{grid-template-columns:repeat(2,1fr)}
+  .tool-grid>:last-child:nth-child(odd){grid-column:1/-1}
   .hero-grid{grid-template-columns:1fr}
   .box-stage{height:520px}
 }
@@ -723,7 +724,7 @@ dialog .toast{z-index:2147482500}
         </div>
         <div class="pbox-contents">
           IN THE BOX: <b>1</b> product brain · <b>4.5+</b> yrs experience<br>
-          <b>17+</b> projects · <b>6</b> publications · <b>0</b> invented metrics<br>
+          <b>23</b> projects · <b>7</b> publications · <b>0</b> invented metrics<br>
           Batteries not required. Curiosity included.
         </div>
         <div class="barcode" id="barcode" aria-hidden="true"></div>
@@ -867,7 +868,7 @@ dialog .toast{z-index:2147482500}
       </div>
     </div>
     <div class="pubs-head reveal">
-      <div><span class="kicker">Archive</span><h3>Six publications. <em>Several disciplines.</em></h3></div>
+      <div><span class="kicker">Archive</span><h3>Seven publications. <em>Several disciplines.</em></h3></div>
       <span class="mono" style="color:#a39b8b">IoT · optimisation · healthcare · ML</span>
     </div>
     <div id="pubs"></div>
@@ -881,7 +882,7 @@ dialog .toast{z-index:2147482500}
       <div>
         <span class="kicker reveal">07 · Beyond the job title</span>
         <h2 class="h2 split-title" id="momTitle">The interesting <em>bits in between.</em></h2>
-        <p class="lede reveal">Hackathons, a guest session, panels, pitches and a lot of Python. Go on, rearrange my wall. I won’t mind.</p>
+        <p class="lede reveal">Hackathons, volunteering, a guest session, pitches and a lot of Python. Go on, rearrange my wall. I won’t mind.</p>
       </div>
     </div>
     <div class="wall reveal" id="wall">
@@ -1002,6 +1003,7 @@ dialog .toast{z-index:2147482500}
       <div class="foot-links">
         <a href="#top">Back to top ↑</a>
         <a href="#" id="footLi" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/cyberspace-simran" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="#" id="footMail">Email ↗</a>
         <span>psst: type “hire”</span>
       </div>
@@ -1041,9 +1043,9 @@ window.PORTFOLIO = {
   specs: [
     ['Model', 'Simran Kumari, v4.5', 'Product × Engineering × Applied AI'],
     ['Runtime', '4.5+ years in production', 'B2B SaaS, IoT and EdTech'],
-    ['Processor', 'Python · Django · AWS · SQL', 'Reads the API docs before the meeting'],
+    ['Processor', 'Python · Django · AWS · SQL · Docker', 'Reads the API docs before the meeting'],
     ['AI module', 'Explainable ML · Generative AI · n8n automation', 'Ships with human oversight enabled by default'],
-    ['Certified', 'CSPO · CSM (Scrum Alliance)', 'NextLeap PM Fellowship · Data Science (IIIT-B / upGrad)'],
+    ['Certified', 'CSPO · CSM (Scrum Alliance, 2024)', 'NextLeap PM Fellowship · Data Science (IIIT-B / upGrad)'],
     ['Education', 'MSc AI in Business, Queen’s University Belfast', 'B.Tech Computer Science, Amity University Kolkata'],
     ['Ships to', 'Anywhere in the UK · remote or hybrid', 'Currently in Belfast · open to relocate across the UK'],
     ['Battery life', 'Survives full-day sprint planning', 'Recharges on a well-written acceptance criterion']
@@ -1053,9 +1055,9 @@ window.PORTFOLIO = {
     { n: 4.5, dec: 1, suf: '+', label: 'Years of experience', note: 'SaaS · IoT · EdTech' },
     { n: 530, suf: '+', label: 'IoT controllers', note: 'across 37 sites · Smart Joules' },
     { n: 120, pre: '~', suf: 'h', label: 'Admin saved / month', note: 'Farmken · project-reported' },
-    { n: 1000, suf: '+', label: 'Learners taught', note: 'Python, data science & GenAI' },
-    { n: 6, suf: '', label: 'Publications', note: 'journals, chapters, conferences' },
-    { n: 17, suf: '+', label: 'Projects & case studies', note: 'shipped, researched, prototyped' }
+    { n: 1000, suf: '+', label: 'Learners taught', note: 'aged 8 to 71, across 11 countries' },
+    { n: 7, suf: '', label: 'Publications', note: 'journals, chapters, conferences' },
+    { n: 23, suf: '', label: 'Projects & case studies', note: 'shipped, researched, prototyped' }
   ],
   bigStat: { from: 78, to: 96, label: 'Controller uptime, Smart Joules', note: 'Improved over my time on the reliability team' },
 
@@ -1067,11 +1069,11 @@ window.PORTFOLIO = {
       display:'Farmken Ventures', type:'B2B SaaS · 0→1 product', year:'2023–2025',
       lead:'Designed, developed and delivered a B2B SaaS platform from discovery to early customer adoption.',
       problem:'Cold-storage businesses relied on manual stock tracking, inconsistent billing and disconnected workflows. Every hand-off risked lost time and avoidable errors.',
-      role:'Product Developer (Product Manager)',
-      process:['Mapped owner, operator and accountant workflows and turned them into PRDs, user journeys and a roadmap.','Translated grain-lot traceability into acceptance criteria: which stock came in, which chamber it sat in and how it left.','Prioritised MVP features, ran stakeholder demos and coordinated iterative releases.','Contributed to technical delivery, AWS deployment and integration choices on a modular Django platform.','Kept new modules from breaking core billing and inventory logic while balancing sprint priorities and feedback.'],
-      solution:['Lot-level inventory, barcode flows, gatepasses and automated invoices','Accounting, chamber/temperature views, attendance and payroll','Android workflows, thermal-print support and WhatsApp-assisted interactions','Loan and shed records plus multi-storage support for different business models','Reporting dashboards that replaced handwritten registers'],
+      role:'Product Developer, with product management responsibilities',
+      process:['Mapped owner, operator and accountant workflows and turned them into PRDs, user journeys and a roadmap.','Translated grain-lot traceability into acceptance criteria: which stock came in, which chamber it sat in and how it left.','Prioritised MVP features, ran stakeholder demos and coordinated iterative releases.','Contributed to technical delivery, AWS deployment and integration choices on a modular Django platform.','Ran requirements workshops, demos, feedback rounds and UAT for five client organisations.','Kept new modules from breaking core billing and inventory logic while balancing sprint priorities and feedback.'],
+      solution:['Lot-level inventory, barcode flows, gatepasses and automated invoices','Accounting, chamber/temperature views, attendance and payroll','Android workflows, thermal-print support and WhatsApp-assisted interactions','Razorpay payment integration and Google Drive backup','Loan and shed records plus multi-storage support for different business models','Reporting dashboards that replaced handwritten registers'],
       outcome:[{figure:'32%',label:'fewer billing errors'},{figure:'37%',label:'fewer stock errors'},{figure:'~120h',label:'admin saved per month'},{figure:'5',label:'early MVP clients'}],
-      stack:['Discovery','PRD / BRD','Roadmaps','Python','Django','AWS','Agile','APIs'],
+      stack:['Discovery','PRD / BRD','Roadmaps','UAT','Python','Django','MySQL','AWS','CI/CD','Agile','APIs'],
       insight:'The hard part was never the dashboard. It was designing software around how a business actually works.',
       hook:'Turns out a warehouse has more edge cases than an optimistic sprint board.',
       tradeoffs:['Small-business workflows were highly specific, so modularity mattered more than a one-size-fits-all interface.','MVP scope favoured reliable stock and billing over attractive secondary features.'],
@@ -1086,10 +1088,10 @@ window.PORTFOLIO = {
       lead:'Improved performance and reliability in a distributed, real operational environment. Not a sandbox.',
       problem:'Hundreds of controllers across many sites created hardware, network and software failure modes. Monitoring alone was not resolving incidents fast enough.',
       role:'Associate Software Engineer',
-      process:['Investigated incidents from dashboards and logs, separating software, network, device and site-level symptoms.','Routed issues to the right team with clear owners and escalation paths in Jira.','Documented recurring faults to separate one-off incidents from systemic backlog.','Optimised MODBUS TCP/IP polling and Python operational workflows.'],
-      solution:['Multi-site monitoring and root-cause analysis','Escalation routines for critical daily incidents','Written handoffs so fixes did not vanish between teams','MODBUS TCP/IP retrieval optimisation, cutting polling time by roughly 50–55%'],
+      process:['Investigated incidents from dashboards and logs, separating software, network, device and site-level symptoms.','Routed issues to the right team with clear owners and escalation paths in Jira.','Documented recurring faults to separate one-off incidents from systemic backlog.','Optimised MODBUS TCP/IP polling and multithreaded data-fetch logic in Python.','Supported remote software updates with AWS and Boto3, reaching roughly 98% update success.'],
+      solution:['Multi-site monitoring and root-cause analysis','Escalation routines for critical daily incidents','Remote updates that cut routine site visits','Troubleshooting runbooks and written handoffs so fixes did not vanish between teams','MODBUS TCP/IP retrieval optimisation, cutting polling time by roughly 50–55%'],
       outcome:[{figure:'78→96%',label:'controller uptime'},{figure:'530+',label:'controllers'},{figure:'37',label:'live sites'},{figure:'35%',label:'faster error resolution'}],
-      stack:['Python','Linux','AWS','MODBUS TCP/IP','Monitoring','Jira','Root cause analysis'],
+      stack:['Python','Linux','Docker','AWS / Boto3','MODBUS TCP/IP','Monitoring','Jira','Root cause analysis'],
       insight:'Reliability is a user-experience metric. Users just call it “it works”.',
       hook:'530+ controllers. Naturally, they did not all fail politely.',
       tradeoffs:['A green dashboard is not the same as reliable infrastructure; alert quality and follow-through both matter.','Changes had to hold up across many sites and controller types, in production.'],
@@ -1104,9 +1106,9 @@ window.PORTFOLIO = {
       lead:'An evidence-led, human-in-the-loop framework for prioritising borrower-support outreach.',
       problem:'Support teams cannot manually review every account. A high-scoring model alone is not enough: thresholds, calibration, explanations, fairness and team capacity all matter.',
       role:'Independent Researcher · Queen’s University Belfast',
-      process:['Analysed 307,511 Home Credit application records with an 8.07% positive class.','Compared models on PR-AUC and capacity-constrained selection rather than headline accuracy.','Evaluated precision and recall at a finite 10% outreach capacity: who can a team realistically contact?','Tested calibration and explanations with TreeSHAP.','Separated an early-arrears risk proxy from proven financial vulnerability; the data cannot establish the latter.'],
+      process:['Analysed 307,511 Home Credit application records with an 8.07% positive class.','Cleaned the data first: recoded a placeholder hiding in 55,374 employment records and dropped 17 mostly empty fields.','Compared models on a held-out set of 61,502 records, using PR-AUC and capacity-constrained selection rather than headline accuracy.','Evaluated precision and recall at a finite 10% outreach capacity: who can a team realistically contact?','Tested calibration and explanations with TreeSHAP.','Separated an early-arrears risk proxy from proven financial vulnerability; the data cannot establish the latter.'],
       solution:['Calibrated gradient-boosted ranking model','TreeSHAP explanations with a fairness review','Human-review escalation as a process requirement, not a UI accessory','Held-out PR-AUC of 0.2615 and calibration error (ECE) of 0.0038'],
-      outcome:[{figure:'0.2615',label:'test PR-AUC'},{figure:'+11.7%',label:'relative PR-AUC vs LR baseline'},{figure:'3.5×',label:'base-rate enrichment at 10% capacity'}],
+      outcome:[{figure:'0.2615',label:'test PR-AUC'},{figure:'+11.7%',label:'relative PR-AUC vs LR baseline'},{figure:'35.1%',label:'of early-arrears cases found in the top 10%'},{figure:'3.5×',label:'base-rate enrichment at 10% capacity'}],
       stack:['Python','Machine learning','Calibration','SHAP','Fairness','Evaluation','Responsible AI'],
       insight:'Responsible AI is not a disclaimer added at launch. It is a design constraint from the first problem statement.',
       hook:'An impressive model metric is not, by itself, a product strategy.',
@@ -1136,7 +1138,7 @@ window.PORTFOLIO = {
       id:'diagno', num:'05', c:'#ff8fb1', category:'HACKATHON PROTOTYPE', group:['ai','engineering'], feature:true, art:'ecg',
       title:'DIAGNO: prototyping more proactive healthcare.',
       short:'A preventative-health concept with a triage dashboard and BLE / NFC interaction ideas.',
-      display:'DIAGNO', type:'Hack to the Future · Ulster University', year:'Feb 2026',
+      display:'DIAGNO', type:'Hack to the Future · Ulster University & Matrix NI', year:'Feb 2026',
       lead:'Exploring how connected signals could surface health concerns earlier.',
       problem:'Hackathon challenge: can AI and physical interaction work together in more accessible preventative-health experiences?',
       role:'Hackathon builder · Product & prototype',
@@ -1158,7 +1160,7 @@ window.PORTFOLIO = {
       lead:'A fast product exploration of digital fashion confidence.',
       problem:'Online fashion shoppers hesitate over fit and styling, which drives abandoned baskets and returns.',
       role:'Hackathon participant · Product prototyping',
-      process:['Worked backwards from the moment a shopper hesitates: how will this look, and will I regret it?','Built a clickable concept around virtual try-on.','Balanced visual appeal, customer journey and technical feasibility.'],
+      process:['Worked backwards from the moment a shopper hesitates: how will this look, and will I regret it?','Built a clickable concept around virtual try-on with a teammate.','Balanced visual appeal, customer journey and technical feasibility.'],
       solution:['Fashion-first exploration interface','AR try-on interaction direction','Browse-to-confident-purchase user flow'],
       outcome:[{figure:'AR',label:'try-on concept'},{figure:'0→1',label:'in one hackathon'}],
       stack:['Design thinking','Rapid prototyping','Fashion-tech','AR concept','UX'],
@@ -1341,23 +1343,93 @@ window.PORTFOLIO = {
       hook:'First big lesson: getting five sensors to agree is project management.',
       tradeoffs:['A prototype cannot certify medical accuracy.'],
       nextSteps:['Test reliability over longer periods.'],
-      link:null, caveat:'Academic prototype; not a clinical device.' }
+      link:null, caveat:'Academic prototype; not a clinical device.' },
+    { id:'thryve', num:'19', c:'#c9b8ff', category:'HACKATHON PROTOTYPE', group:['product','ai'], feature:false,
+      title:'Thryve: helping women stay and grow in STEM', short:'A platform concept for career entry, progression and belonging, built with Northern Ireland evidence.',
+      display:'Thryve', type:'Break the Pattern · NI Women in STEM, Allstate Belfast', year:'2026', role:'Hackathon team member · Product & prototype',
+      lead:'From “why do women leave STEM?” to something you can click.',
+      problem:'Getting into STEM is only the first hurdle. Progression, belonging, health and career breaks all affect who stays.',
+      process:['Worked with teammates and an adviser to connect the evidence, the intervention and the impact we hoped for.','Defined six product areas: profile, community, AI career navigator, credits, resource connector and impact dashboard.','Built a Lovable prototype, then iterated the dashboard and personalised landing page.','Shaped a short pitch around user stories and Northern Ireland evidence.'],
+      solution:['AI career navigator and mentoring concept','Credits and a resource connector','Impact dashboard for tracking progress'],
+      outcome:[{figure:'6',label:'product areas defined'},{figure:'Lovable',label:'working prototype'}],
+      stack:['Product scoping','Lovable','Evidence review','Pitching','Teamwork'],
+      insight:'Retention is a product problem too: people stay where they can see a next step.',
+      hook:'The pattern had a good run. We had a prototype.',
+      tradeoffs:['Six product areas make a strong vision but a heavy first release.'],
+      nextSteps:['Pick one area, probably mentoring, and test it with women already working in STEM locally.'],
+      link:null, caveat:'Hackathon concept; no adoption or impact results are claimed.' },
+    { id:'voice', num:'20', c:'#d6ff3d', category:'AI AGENT PROTOTYPE', group:['ai','engineering'], feature:false,
+      title:'Voice agents that take the booking', short:'Restaurant and dental appointment agents prototyped with Vapi and n8n.',
+      display:'Voice Booking Agents', type:'Conversational AI · Automation', year:'2026', role:'Independent builder',
+      lead:'What happens when the caller does not follow the script?',
+      problem:'Bookings are routine until someone changes their mind halfway through a sentence.',
+      process:['Prototyped restaurant and dental booking conversations in Vapi.','Connected calls to n8n through triggers and webhooks.','Tested edge cases and explored when a human should take over.'],
+      solution:['Two booking-agent prototypes','Information handoff from the call to the workflow','Human escalation as a design option'],
+      outcome:[{figure:'2',label:'booking scenarios'},{figure:'Tested',label:'on awkward conversations'}],
+      stack:['Vapi','n8n','Webhooks','Conversation design','Edge-case testing'],
+      insight:'The happy path is a demo. The edge cases are the product.',
+      hook:'Table for two. Actually four. Actually, is Tuesday free?',
+      tradeoffs:['More automation means more need for a clean route to a person.'],
+      nextSteps:['Measure completed bookings and handovers with real callers.'],
+      link:null, caveat:'Prototypes only; not deployed for a client.' },
+    { id:'contentflow', num:'21', c:'#ffb39a', category:'AUTOMATION LAB', group:['ai','engineering'], feature:false,
+      title:'A content workflow with a human in it', short:'A modular n8n automation for social content, with review points built in.',
+      display:'n8n Content Workflow', type:'Generative AI · Automation', year:'2026', role:'Independent builder',
+      lead:'Automating the repetitive steps and keeping the judgement.',
+      problem:'Producing social content repeats the same steps every time, but publishing unreviewed AI text is a bad idea.',
+      process:['Connected triggers, prompt steps, HTTP/API nodes and downstream actions.','Worked through how data passes between nodes.','Explored human review points before anything goes out.'],
+      solution:['Modular n8n workflow','Reusable prompt and API steps'],
+      outcome:[{figure:'Modular',label:'workflow built and tested'}],
+      stack:['n8n','LLM prompts','HTTP / APIs','Webhooks'],
+      insight:'Good automation knows where to stop and ask.',
+      hook:'The robot drafts. The human raises an eyebrow.',
+      tradeoffs:['Every review step costs speed and buys trust.'],
+      nextSteps:['Time the process before and after, so any saving is measured.'],
+      link:null, caveat:'Experiment; no time saving is claimed.' },
+    { id:'walmart', num:'22', c:'#9fd6ff', category:'DATA ANALYSIS', group:['product'], feature:false,
+      title:'What moves weekly retail sales?', short:'6,435 weekly sales records across 45 Walmart stores, in Excel and Power BI.',
+      display:'Walmart Sales Analysis', type:'MSc coursework · Business intelligence', year:'2026', role:'Analyst (coursework)',
+      lead:'Turning store-level data into reporting a business can use.',
+      problem:'Sales vary by store, season, holiday and economy. A single average hides all of it.',
+      process:['Analysed 6,435 weekly observations across 45 stores.','Compared stores, holidays and seasonal patterns.','Looked at economic factors alongside sales.'],
+      solution:['Power BI reporting','Excel analysis of store and seasonal differences'],
+      outcome:[{figure:'6,435',label:'weekly observations'},{figure:'45',label:'stores'}],
+      stack:['Power BI','Excel','Data analysis','Business reporting'],
+      insight:'An average is where interesting differences go to hide.',
+      hook:'45 stores, and not one of them is average.',
+      tradeoffs:['Historical patterns show association, not cause.'],
+      nextSteps:['Test a simple forecast against a seasonal baseline.'],
+      link:null, caveat:'Coursework on a historical dataset; not commissioned by Walmart.' },
+    { id:'hardware', num:'23', c:'#7be0b0', category:'HARDWARE LAB', group:['engineering'], feature:false,
+      title:'Boards, sensors and motors that listen', short:'Arduino, ESP32 and Raspberry Pi Pico builds, often made alongside learners.',
+      display:'Connected Hardware Lab', type:'Embedded prototypes · Teaching', year:'2025–2026', role:'Builder & mentor',
+      lead:'Code feels different when it makes something move.',
+      problem:'Beginners learn faster when they can see, touch and break the thing they are programming.',
+      process:['Built with Arduino R4 WiFi, ESP32 and Raspberry Pi Pico 2 W.','Worked with RFID, motor drivers, servos, joysticks, OLED displays and touch sensing.','Guided learners through building and debugging their own projects.'],
+      solution:['ESP32 motor speed controlled from a slider in the browser','Pico display and touch demonstrations','Learner-led builds, including 3D printing'],
+      outcome:[{figure:'3',label:'board families'},{figure:'Browser',label:'to motor control'}],
+      stack:['Arduino','ESP32','Raspberry Pi Pico','Sensors','Web interface','3D printing'],
+      insight:'Nothing teaches debugging like a motor spinning the wrong way.',
+      hook:'It was the wiring. It is usually the wiring.',
+      tradeoffs:['Breadboards are great for learning and terrible for permanence.'],
+      nextSteps:['Document each build with a wiring diagram and code.'],
+      link:null, caveat:'Teaching and learning prototypes.' }
   ],
 
   roles: [
     { id:'po', tab:'Product Owner / PM',
       title:'Discovery to release, <em>PRD and demo included.</em>',
       pitch:'I have owned a B2B SaaS product from the first interview to customers using it every day. I write the PRD, sit in the sprint, run the demo and then check whether anything actually changed.',
-      proofs:[['01','Took Farmken from discovery to 5 MVP clients, with 32% fewer billing errors and ~120 admin hours saved a month.'],['02','Run discovery properly: 19+ interviews across both sides of the Petopia marketplace before a single feature list.'],['03','Certified Scrum Product Owner and ScrumMaster, so backlog refinement is a habit, not a ceremony.']],
+      proofs:[['01','Took Farmken from discovery to 5 MVP clients, with 32% fewer billing errors and ~120 admin hours saved a month.'],['02','Run discovery properly: 19+ interviews across both sides of the Petopia marketplace before a single feature list.'],['03','Earned both CSPO and CSM in 2024, so backlog refinement is a habit, not a ceremony.']],
       projects:['farmken','petopia','uber','notion'],
-      scan:['Owns problem → roadmap → release','Writes PRDs, user stories, acceptance criteria','Prioritises with evidence, not volume','Runs demos stakeholders actually attend','CSPO + CSM certified'],
+      scan:['Owns problem → roadmap → release','Writes PRDs, user stories, acceptance criteria','Prioritises with evidence, not volume','Runs demos stakeholders actually attend','CSPO + CSM (2024)'],
       verdict:'Strong match' },
     { id:'ba', tab:'Technical Business Analyst',
       title:'Turning “we just do it this way” into <em>acceptance criteria.</em>',
       pitch:'Engineering background, product habits. I map how work really happens, find where it breaks, and translate it into requirements developers can build and testers can check.',
       proofs:[['01','Mapped cold-storage workflows (lots, gatepasses, chambers, invoices) into requirements and journeys at Farmken.'],['02','Triaged incidents across software, network, device and site layers at Smart Joules, then routed them to the right owner.'],['03','Wrote epics, acceptance criteria and a six-sprint plan for the Vidur AI document assistant.']],
-      projects:['farmken','joules','vidur'],
-      scan:['Process mapping & gap analysis','Reads logs, APIs and SQL','Requirements devs and testers can use','Stakeholder interviews','Python / Django / AWS fluent'],
+      projects:['farmken','joules','vidur','walmart'],
+      scan:['Process mapping & gap analysis','Reads logs, APIs and SQL','Requirements devs and testers can use','Stakeholder interviews','Python, Power BI and Excel'],
       verdict:'Strong match' },
     { id:'pm', tab:'IT Project / Digital Transformation',
       title:'Stage gates, RAID logs and a team that <em>knows what’s next.</em>',
@@ -1369,28 +1441,29 @@ window.PORTFOLIO = {
     { id:'ai', tab:'AI & Tech Implementation',
       title:'Does it need AI? If yes, <em>let’s do it responsibly.</em>',
       pitch:'I am doing an MSc in AI in Business, I build n8n agents and workflows, I teach generative AI and vibe coding, and my research is about making ML usable by real teams with finite time. I will also tell you when an if-statement would do.',
-      proofs:[['01','MSc research: explainable, calibrated ML ranking for borrower-support triage with human review built in.'],['02','Build AI agents and automations in n8n and Activepieces, plus local LLM experiments with Ollama.'],['03','Invited guest session on the benefits and challenges of AI for international business at QUB International Study Centre.']],
-      projects:['research','learninguni','falcon','ollama','vidur'],
+      proofs:[['01','MSc research: explainable, calibrated ML ranking for borrower-support triage with human review built in.'],['02','Prototyped voice booking agents with Vapi and n8n, plus content automation and local LLM experiments with Ollama.'],['03','Invited guest session on the benefits and challenges of AI for international business at QUB International Study Centre.']],
+      projects:['research','voice','falcon','learninguni','ollama','vidur'],
       scan:['AI use-case evaluation','Explainability & fairness (SHAP)','n8n agents and workflow automation','Human-in-the-loop design','Teaches GenAI to non-technical people'],
       verdict:'Strong match' }
   ],
 
   releases: [
-    { ver:'v4.5', dates:'2026 — now', title:'MSc Artificial Intelligence in Business', place:'Queen’s University Belfast',
-      notes:[['new','Responsible AI, explainability and human-in-the-loop design (MSc research on 307,511 records).'],['new','Currently building n8n automation projects and AI agents.'],['new','Guest session on AI for international business; hackathons at Ulster University and SheBuilds × Lovable.'],['known','Still asks “what problem are we solving?” five times. Considered a feature.']] },
-    { ver:'v4.0', dates:'Oct 2023 — Dec 2025', title:'Product Developer (Product Manager)', place:'Farmken Ventures · B2B SaaS, 0→1',
-      notes:[['new','Owned discovery, PRDs, roadmap, demos and releases for a cold-storage operations platform.'],['imp','32% fewer billing errors, 37% fewer stock errors, ~120 admin hours saved a month (project-reported).'],['new','Hands-on with Python, Django, AWS and integrations, so engineering conversations go faster.'],['fix','Replaced handwritten registers with dashboards. The registers have retired with dignity.']] },
+    { ver:'v4.5', dates:'Jan 2026 — Jan 2027 (expected)', title:'MSc Artificial Intelligence in Business', place:'Queen’s University Belfast',
+      notes:[['new','Responsible AI, explainability and human-in-the-loop design (MSc research on 307,511 records).'],['new','Scored 86% in the Technology for Good capstone.'],['new','Building n8n automations and voice agent prototypes.'],['new','Guest session on AI for international business; three Belfast hackathons: Hack to the Future, SheBuilds × Lovable and Break the Pattern.'],['known','Still asks “what problem are we solving?” five times. Considered a feature.']] },
+    { ver:'v4.0', dates:'Oct 2023 — Dec 2025', title:'Product Developer (product management responsibilities)', place:'Farmken Ventures · B2B SaaS, 0→1',
+      notes:[['new','Owned discovery, PRDs, roadmap, demos and releases for a cold-storage operations platform.'],['imp','32% fewer billing errors, 37% fewer stock errors, ~120 admin hours saved a month (project-reported).'],['new','Ran workshops, demos and UAT for five client organisations.'],['new','Hands-on with Python, Django, AWS and integrations, so engineering conversations go faster.'],['fix','Replaced handwritten registers with dashboards. The registers have retired with dignity.']] },
     { ver:'v3.0', dates:'Jan 2022 — Mar 2023', title:'Associate Software Engineer', place:'Smart Joules · IoT reliability',
-      notes:[['imp','Controller uptime from 78% to 96% across 37 sites and 530+ controllers.'],['imp','MODBUS TCP/IP polling time cut by roughly 50–55%; error resolution about 35% faster.'],['fix','Turned recurring firefighting into documented, prioritised fixes in Jira.']] },
+      notes:[['imp','Controller uptime from 78% to 96% across 37 sites and 530+ controllers.'],['imp','MODBUS TCP/IP polling time cut by roughly 50–55%; error resolution about 35% faster.'],['new','Remote updates over AWS with roughly 98% success, so fewer trips to site.'],['fix','Turned recurring firefighting into documented, prioritised fixes in Jira.']] },
     { ver:'v2.x', dates:'2018 — now', title:'Coding & AI Educator', place:'Hello Learner (2021) and independent teaching',
-      notes:[['new','Teach Python, data science, generative AI, vibe coding and AI fundamentals; 1,000+ learners in the UK, US and beyond.'],['new','Added generative AI and vibe coding classes: helping learners build real things with AI tools, and understand what the tools are actually doing.'],['imp','Learned to explain complex ideas simply. If a 12-year-old follows the logic, so will a SteerCo.']] },
+      notes:[['new','Teach Python, data science, generative AI, vibe coding and AI fundamentals; 1,000+ learners aged 8 to 71 across 11 countries.'],['new','Added generative AI and vibe coding classes: helping learners build real things with AI tools, and understand what the tools are actually doing.'],['new','5.0/5 across 43 Fiverr reviews, from clients in nine countries.'],['new','Trained 49 teachers across India to run online coding classes during COVID-19.'],['new','Prepared learners for the PCEP Python exam, and adapted lessons for learners with ADHD and autism.'],['imp','Learned to explain complex ideas simply. If a 12-year-old follows the logic, so will a SteerCo.']] },
     { ver:'v1.0', dates:'Jun — Jul 2019', title:'Research Intern', place:'Indian Institute of Technology Kharagpur',
       notes:[['new','Prototyped a NodeMCU sensor system for monitoring fruit quality on overseas shipments.']] },
     { ver:'v0.1', dates:'2016 — 2020', title:'B.Tech Computer Science & Engineering', place:'Amity University Kolkata',
-      notes:[['new','10/10 final-semester SGPA; led a five-person IoT capstone graded 10/10.'],['new','Six research publications; first place at the Algomind Young Entrepreneur Summit.'],['new','Selected from 200+ ideas for a state-level IoT/ML incubation programme.']] }
+      notes:[['new','10/10 final-semester SGPA; led a five-person IoT capstone graded 10/10.'],['new','Seven research publications; first place at the Algomind Young Entrepreneur Summit.'],['new','Selected from 200+ ideas for a state-level IoT/ML incubation programme.']] }
   ],
 
   publications: [
+    {year:'2021', type:'Book chapter', title:'Early Detection of Poisonous Gas Leakage in Pipelines in an Industrial Environment Using Gas Sensor, Automated with IoT', venue:'Advances in Intelligent Systems and Computing · Springer', details:'A connected gas-sensing prototype that detects leaks in industrial pipelines and raises an alert. Co-authored with P. K. Dutta, A. Vinayak and M. Hussain.'},
     {year:'2021', type:'Book chapter', title:'Fuzzy Goal Programming Model for Quality Monitoring of Fruits during Shipment Overseas', venue:'Design and Development of Energy Efficient Systems · Scrivener / Wiley · pp. 265–284', details:'A fuzzy goal-programming approach to quality monitoring during overseas fruit shipments, linking measurable conditions with logistics optimisation.'},
     {year:'2020', type:'Conference chapter', title:'ARIMA Prediction Model-Based Forecasting for COVID-19 Infected and Recovered Cases', venue:'Disruptive Trends in Computer Aided Diagnosis · CRC Press / Taylor & Francis', details:'Time-series modelling of reported COVID-19 infection and recovery trends. Not a clinical prediction service.'},
     {year:'2020', type:'Book chapter', title:'Asymptotic Patients Health-Care Monitoring and Identification of Health Ailments in Post-COVID-19 Scenario', venue:'Computational Intelligence and Healthcare Informatics', details:'Connected patient monitoring and identification of health signals in a post-COVID context.'},
@@ -1400,24 +1473,30 @@ window.PORTFOLIO = {
   ],
 
   moments: [
+    {big:'Dec', date:'Dec 2026', tag:'VOLUNTEERING', c:'#7be0b0', name:'Northern Ireland Raspberry Jam', detail:'Ten hours helping learners with Python, LED matrices and micro:bit robot art in Belfast.'},
+    {big:'NIDC', date:'Nov 2026', tag:'CONFERENCE', c:'#9fd6ff', name:'NI Developer Conference', detail:'Came home with notes on AI reliability, rapid prototyping and testing first.'},
     {big:'Nov', date:'Nov 2026', tag:'SPEAKING', c:'#ff4f1f', name:'Guest session: AI for international business', detail:'Invited to run an interactive session for pre-master’s students at QUB International Study Centre.'},
+    {big:'Mar', date:'Mar–Apr 2026', tag:'HACKATHON', c:'#c9b8ff', name:'Thryve · Break the Pattern', detail:'A platform concept to help women enter, stay and progress in STEM.'},
     {big:'Mar', date:'Mar 2026', tag:'HACKATHON', c:'#ffb39a', name:'StyleIN · SheBuilds × Lovable', detail:'Fashion discovery and virtual try-on, prototyped against the clock.'},
     {big:'Feb', date:'Feb 2026', tag:'HACKATHON', c:'#ff8fb1', name:'DIAGNO · Hack to the Future', detail:'Preventative-health concept with a triage dashboard at Ulster University.'},
     {big:'AI', date:'2026', tag:'AI ETHICS', c:'#c9b8ff', name:'Minority Report panel', detail:'Panel discussion on AI, surveillance and data privacy.'},
     {big:'#1', date:'2019–20', tag:'PITCH', c:'#d6ff3d', name:'First place · Young Entrepreneur Summit', detail:'Won a product-pitch challenge at Algomind, Amity University Kolkata.'},
     {big:'200+', date:'Earlier', tag:'INCUBATION', c:'#9fd6ff', name:'Picked from 200+ ideas', detail:'Selected for a state-level IoT and ML innovation incubation programme.'},
+    {big:'49', date:'COVID-19 era', tag:'TEACHER TRAINING', c:'#ffd23d', name:'49 teachers, 10 sessions', detail:'Helped teachers across India move their coding classes online.'},
+    {big:'5.0', date:'Fiverr', tag:'REVIEWS', c:'#ffb39a', name:'5.0/5 across 43 reviews', detail:'From teaching clients in nine countries.'},
     {big:'1k+', date:'2018–now', tag:'TEACHING', c:'#7be0b0', name:'1,000+ learners taught', detail:'Python, data science, generative AI and vibe coding, explained like a human.'}
   ],
 
   toolbox: [
-    {title:'Product craft', items:['Discovery & interviews','PRDs / BRDs','User stories & ACs','Roadmapping','MVP scoping','User journeys','Agile / Scrum','Experiment design']},
-    {title:'Engineering', items:['Python','Django','SQL','AWS','Linux','REST APIs','MODBUS TCP/IP','IoT / sensors','Debugging']},
-    {title:'Applied AI', items:['Generative AI','Vibe coding','n8n workflows','n8n AI agents','LLM integration','ML evaluation','SHAP / explainability','Ollama','Human-in-the-loop','Responsible AI']},
+    {title:'Product craft', items:['Discovery & interviews','PRDs / BRDs','User stories & ACs','Roadmapping','MVP scoping','User journeys','UAT','Agile / Scrum','Experiment design']},
+    {title:'Engineering', items:['Python','Django','SQL / MySQL','AWS','Docker','Linux','CI/CD','Git / GitHub','REST APIs','MODBUS TCP/IP','IoT / sensors','Debugging']},
+    {title:'Applied AI', items:['Generative AI','Vibe coding','n8n workflows','n8n AI agents','Vapi voice agents','LLM integration','ML evaluation','SHAP / explainability','Ollama','Human-in-the-loop','Responsible AI']},
+    {title:'Data & insight', items:['Power BI','Power Query','Excel','pandas','NumPy','Jupyter','Exploratory analysis','KPI design']},
     {title:'Delivery', items:['Jira','Notion','Figma','Lovable','RAID logs','Stage gates','Stakeholder demos','Workshops']}
   ],
   certs: [
-    {b:'CSPO', s:'Certified Scrum<br>Product Owner'},
-    {b:'CSM', s:'Certified<br>ScrumMaster'},
+    {b:'CSPO', s:'Certified Scrum Product<br>Owner · Sept 2024'},
+    {b:'CSM', s:'Certified ScrumMaster<br>Sept 2024'},
     {b:'PM', s:'NextLeap Product<br>Management Fellowship'},
     {b:'DS', s:'Data Science Programme<br>IIIT-B / upGrad'},
     {b:'P2', s:'PRINCE2 Foundation<br>in progress', pending:true}
@@ -1428,7 +1507,7 @@ window.PORTFOLIO = {
     {q:'Where can she work?', a:'Anywhere in the UK. She is in Belfast right now and is open to relocating anywhere across the UK. On-site, hybrid or remote all work.'},
     {q:'Full-time or part-time?', a:'Full-time roles, and part-time or project-based work (Belfast on-site or UK remote) while finishing the MSc.'},
     {q:'Is she technical or a “product person”?', a:'Both, on purpose. Over a year as a software engineer on live IoT systems, two years building and managing a SaaS product, and an MSc in AI. She can read the logs and run the roadmap review.'},
-    {q:'Can I see real work?', a:'Yes. Open any case study on this page. Shipped work, research and hackathon prototypes are labelled separately, and no launch numbers are invented.'}
+    {q:'Can I see real work?', a:'Yes. Open any case study on this page, or browse the code on <a href="https://github.com/cyberspace-simran" target="_blank" rel="noopener">GitHub</a>. Shipped work, research and hackathon prototypes are labelled separately, and no launch numbers are invented.'}
   ],
   issues: [
     {id:'#001', t:'Asks “what problem are we solving?” before anyone opens Jira', s:'WON’T FIX', cls:'st-wont'},
@@ -1722,7 +1801,7 @@ function pubs(){
 }
 
 /* ---------------- MOMENTS WALL ---------------- */
-const SPOTS=[[3,8],[27,4],[52,9],[76,5],[6,52],[30,48],[55,54],[78,50]];
+const SPOTS=[[3,7],[27,5],[52,8],[76,6],[5,38],[29,35],[54,39],[77,36],[3,69],[28,66],[52,70],[76,67]];
 function wall(){
   const w=$('#wall');
   w.insertAdjacentHTML('beforeend',D.moments.map(m=>`<article class="polaroid" data-drag data-cursor="DRAG" style="--c:${m.c}"><div class="pol-top"><b>${esc(m.big)}</b><span>${esc(m.tag)}</span></div><h4>${esc(m.name)}</h4><p>${esc(m.detail)}</p><small>${esc(m.date)}</small></article>`).join(''));

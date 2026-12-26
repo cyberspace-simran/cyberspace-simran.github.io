@@ -487,6 +487,8 @@ body.cursor-on, body.cursor-on a, body.cursor-on button, body.cursor-on summary,
 .cert{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:16px;padding:14px 18px}
 .cert b{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--lime)}
 .cert span{font-size:13px;color:#cfc7b7;line-height:1.3}
+.cert span u{display:block;color:var(--lime);font-size:12px;text-underline-offset:3px}
+a.cert{text-decoration:none;transition:transform .2s}a.cert:hover{transform:translateY(-3px)}
 .cert.pending{background:transparent;color:var(--ink);border:1.5px dashed var(--muted)}
 .cert.pending b{color:var(--muted)}.cert.pending span{color:var(--muted)}
 
@@ -1560,9 +1562,11 @@ window.PORTFOLIO = {
     {b:'CSM', s:'Certified ScrumMaster<br>Sept 2024'},
     {b:'PM', s:'NextLeap Product<br>Management Fellowship'},
     {b:'DS', s:'Data Science Programme<br>IIIT-B / upGrad'},
-    {b:'99.2%', s:'Introduction to Python<br>Coding Ninjas'},
-    {b:'98.34%', s:'Data Science &amp; ML<br>Coding Ninjas'},
-    {b:'91.1%', s:'Data Structures &amp; Algorithms<br>in Python · Coding Ninjas'},
+    {b:'BC', s:'Data Science Bootcamp<br>upGrad · April 2023'},
+    {b:'DT', s:'Data Toolkit<br>IIIT-B / upGrad'},
+    {b:'99.2%', s:'Introduction to Python<br>Coding Ninjas · Top Performer', url:'https://students.codingninjas.com/verify/4f6dd0646076caf8'},
+    {b:'98.34%', s:'Data Science &amp; ML<br>Coding Ninjas · Top Performer', url:'https://students.codingninjas.com/verify/8e47fa44a58b5efa'},
+    {b:'91.1%', s:'Data Structures &amp; Algorithms in Python<br>Coding Ninjas · Top Performer', url:'https://students.codingninjas.com/verify/cd17fe60481630cf'},
     {b:'UD', s:'Fintech Product<br>Management · Udemy'},
     {b:'UD', s:'SaaS Product<br>Management · Udemy'},
     {b:'P2', s:'PRINCE2 Foundation<br>in progress', pending:true}
@@ -1904,7 +1908,7 @@ function faq(){
 }
 function toolkit(){
   $('#toolGrid').innerHTML=D.toolbox.map((g,i)=>`<div class="tool-group reveal" style="transition-delay:${i*70}ms"><h3>${esc(g.title)}<span>0${i+1}</span></h3><div class="chips">${g.items.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`).join('');
-  $('#certs').innerHTML=D.certs.map(c=>`<div class="cert${c.pending?' pending':''}"><b>${esc(c.b)}</b><span>${c.s}</span></div>`).join('');
+  $('#certs').innerHTML=D.certs.map(c=>{const t=c.url?'a':'div';return `<${t} class="cert${c.pending?' pending':''}"${c.url?` href="${esc(c.url)}" target="_blank" rel="noopener" data-cursor="VERIFY"`:''}><b>${esc(c.b)}</b><span>${c.s}${c.url?'<u>View certificate ↗</u>':''}</span></${t}>`;}).join('');
 }
 
 /* ---------------- CONTACT ---------------- */

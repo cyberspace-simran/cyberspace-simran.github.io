@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Simran Kumari","jobTitle":"Product Manager","address":{"@type":"PostalAddress","addressLocality":"Belfast","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Queen's University Belfast"},{"@type":"CollegeOrUniversity","name":"Amity University Kolkata"}],"sameAs":["https://www.linkedin.com/in/simran-techie","https://github.com/cyberspace-simran"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Simran Kumari","jobTitle":"Product Manager","knowsAbout":["Product ownership", "Business analysis", "Implementation and solutions", "AI and technology consulting", "AI engineering and automation", "Data science and analytics", "Project and agile delivery", "Software and IoT engineering", "Responsible AI and governance", "Applied research and knowledge transfer", "Teaching and enablement", "Building from zero"],"address":{"@type":"PostalAddress","addressLocality":"Belfast","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Queen's University Belfast"},{"@type":"CollegeOrUniversity","name":"Amity University Kolkata"}],"sameAs":["https://www.linkedin.com/in/simran-techie","https://github.com/cyberspace-simran"]}</script>
 <style>
 :root{
   /* cream board, orange for actions, lime for things that work */
@@ -1031,6 +1031,26 @@ h1,h2,h3,h4,.stat-num,.hero-name,.foot-big{letter-spacing:-.03em}
 .header.scrolled{background:rgba(246,242,234,.95)}
 .mb.tall{aspect-ratio:400/900}.mb.tall .mb-in{width:400px;height:900px}.mb.tall .mb-frame{inset:26px 0 20px}
 .mb.tall .nd{touch-action:pan-y}.mb.tall.pen .nd{touch-action:none}
+/* skills board */
+.skills{background-color:#f6f2ea;background-image:radial-gradient(#cfc6b5 1.3px,transparent 1.4px);background-size:24px 24px}
+.sk-board{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3.4vw,54px);align-items:start}
+.sk-notes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sk-note{min-height:138px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--c);color:var(--ink);box-shadow:0 11px 13px -9px rgba(21,19,15,.42);transition:transform .2s,box-shadow .2s}
+.sk-note strong{font-size:17.5px;line-height:1.2;font-weight:700}.sk-note small{font-size:14px;line-height:1.3}
+.sk-note:hover{transform:translateY(-3px)}
+.sk-note[aria-selected="true"]{outline:3px solid #2d46ff;outline-offset:4px}
+.sk-panel{background:#fff;border:1.5px solid #bdb3a0;border-top:12px solid var(--c);border-radius:4px;padding:clamp(20px,2.4vw,34px);min-height:470px}
+.sk-panel h3{margin:0;font-size:clamp(26px,2.5vw,37px);line-height:1.08;font-weight:700}
+.sk-line{margin:12px 0 0;font-size:18.5px;line-height:1.5;color:#3f3a32}
+.sk-panel h4{margin:26px 0 8px;font-size:16px;font-weight:700;letter-spacing:0;font-family:var(--display)}
+.sk-panel ul{margin:0;padding-left:20px;font-size:17px;line-height:1.5}.sk-panel li{margin-bottom:7px}
+.sk-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+.sk-links button{font-size:16px;font-weight:700;color:#b8330a;border-bottom:2px solid currentColor;padding:2px 0}
+.sk-roles{margin:0;font-size:17px;line-height:1.6;color:#3f3a32}
+@media (max-width:1240px){.sk-notes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.sk-board{grid-template-columns:minmax(0,1fr)}.sk-panel{min-height:0;scroll-margin:80px 0 20px}}
+@media (max-width:640px){.sk-notes{grid-template-columns:1fr 1fr;gap:10px}.sk-note{min-height:112px;padding:12px}.sk-note strong{font-size:16.5px}}
+@media (min-width:1101px) and (max-width:1300px){.nav a{padding:8px 9px;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -1057,6 +1077,7 @@ h1,h2,h3,h4,.stat-num,.hero-name,.foot-big{letter-spacing:-.03em}
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#features">Work</a>
     <a href="#systems">Systems</a>
+    <a href="#skills">Skills</a>
     <a href="#roles">Fit</a>
     <a href="#release">Journey</a>
     <a href="#research">Research</a>
@@ -1078,7 +1099,7 @@ h1,h2,h3,h4,.stat-num,.hero-name,.foot-big{letter-spacing:-.03em}
     <div>
       <div class="hero-sel"><i></i><i></i><i></i><i></i><h1 class="hero-name" id="heroName" aria-label="Simran Kumari"><span class="hero-letters" id="heroLetters" aria-hidden="true">Simran Kumari</span></h1></div>
       <p class="hero-line">The product manager who can also <em>read the logs.</em> Product sense, engineering depth and applied AI.</p>
-      <p class="rotator" aria-live="off">Now available as <span class="rotator-word" id="rotator">Product Owner</span><span class="rotator-caret" aria-hidden="true"></span></p>
+      <p class="rotator" aria-live="off">Now available as <span class="rotator-word" id="rotator">Technical Business Analyst</span><span class="rotator-caret" aria-hidden="true"></span></p>
       <div class="hero-ctas">
         <button class="btn btn-hot magnetic" id="addToTeam" data-cursor="ADD +" data-hot>Add to your team <span class="ico" aria-hidden="true">+</span></button>
         <a class="btn btn-line magnetic" href="#specs" data-cursor="READ">Read the spec sheet <span class="ico" aria-hidden="true"><b>↓</b></span></a>
@@ -1160,6 +1181,20 @@ h1,h2,h3,h4,.stat-num,.hero-name,.foot-big{letter-spacing:-.03em}
     </div></div>
     <div class="sys-tabs" role="tablist" id="sysTabs" aria-label="Systems"></div>
     <div id="sysPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS BOARD ================= -->
+<section class="section skills" id="skills" aria-labelledby="skTitle">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <h2 class="h2" id="skTitle">What I can take on</h2>
+      <p class="lede">Twelve things I do, each with proof. Pick a note to see where I have used it and the kind of role it suits.</p>
+    </div></div>
+    <div class="sk-board">
+      <div class="sk-notes" id="skNotes" role="tablist" aria-label="Skills"></div>
+      <div class="sk-panel" id="skPanel" role="tabpanel"></div>
+    </div>
   </div>
 </section>
 
@@ -1425,7 +1460,7 @@ window.PORTFOLIO = {
   linkedin: 'https://www.linkedin.com/in/simran-techie',
   site: 'https://kumarisimran.lovable.app',
 
-  rotatingRoles: ['Product Owner', 'Product Manager', 'Technical Business Analyst', 'AI Implementation Consultant', 'Digital Transformation PM', 'the person who reads the logs'],
+  rotatingRoles: ['Technical Business Analyst', 'Technical Product Owner', 'Implementation Consultant', 'AI Solutions Consultant', 'Product Manager', 'Solutions Engineer', 'KTP Associate', 'AI Automation Engineer', 'the person who reads the logs'],
 
   specs: [
     ['Model', 'Simran Kumari, v4.5', 'Product × Engineering × Applied AI'],
@@ -1859,6 +1894,273 @@ window.PORTFOLIO = {
       link:null, caveat:'Independent concept.' }
   ],
 
+  capabilities: [
+ {
+  "id": "own",
+  "name": "Product ownership",
+  "c": "#ffd23d",
+  "level": "Used at work",
+  "line": "Finding the right problem, deciding what ships first and checking that it helped.",
+  "proof": [
+   "Led discovery, PRDs, roadmap and releases for a zero-to-one B2B SaaS platform.",
+   "Interviewed 19+ pet owners and providers before scoping the Petopia MVP."
+  ],
+  "roles": [
+   "Product Manager",
+   "Product Owner",
+   "Technical Product Manager",
+   "AI Product Manager",
+   "Product Analyst"
+  ],
+  "projects": [
+   "farmken",
+   "petopia"
+  ]
+ },
+ {
+  "id": "ba",
+  "name": "Business analysis",
+  "c": "#ffb39a",
+  "level": "Used at work",
+  "line": "Turning how people really work into requirements a team can build and test.",
+  "proof": [
+   "Mapped goods arrival, lots, gate passes and invoicing into BRDs, user stories and acceptance criteria.",
+   "Ran requirements workshops and UAT for five client organisations."
+  ],
+  "roles": [
+   "Technical Business Analyst",
+   "IT Business Analyst",
+   "AI Business Analyst",
+   "Systems Analyst",
+   "Business Process Analyst"
+  ],
+  "projects": [
+   "farmken",
+   "vidur"
+  ]
+ },
+ {
+  "id": "impl",
+  "name": "Implementation and solutions",
+  "c": "#d6ff3d",
+  "level": "Used at work",
+  "line": "Getting a system into daily use: set up, connected, explained and supported.",
+  "proof": [
+   "Delivered demos, feedback rounds, UAT and phased releases to five early clients.",
+   "Worked on Razorpay payments, Google Drive backup and barcode workflows."
+  ],
+  "roles": [
+   "Implementation Consultant",
+   "Solutions Engineer",
+   "Technical Consultant",
+   "Customer Success Engineer",
+   "Pre-Sales Consultant"
+  ],
+  "projects": [
+   "farmken",
+   "joules"
+  ]
+ },
+ {
+  "id": "ai",
+  "name": "AI and technology consulting",
+  "c": "#c9b8ff",
+  "level": "MSc and prototypes",
+  "line": "Working out whether AI is the right answer, then planning how it would be adopted.",
+  "proof": [
+   "Planned a stage-gated AI fraud assistant for a simulated UK bank steering committee.",
+   "Led a guest session on AI in international business at QUB International Study Centre."
+  ],
+  "roles": [
+   "AI Solutions Consultant",
+   "AI Implementation Consultant",
+   "Technology Consultant",
+   "Digital Transformation Consultant"
+  ],
+  "projects": [
+   "falcon",
+   "research"
+  ]
+ },
+ {
+  "id": "auto",
+  "name": "AI engineering and automation",
+  "c": "#9fd6ff",
+  "level": "Prototypes",
+  "line": "Connecting models, APIs and workflows into something people can try.",
+  "proof": [
+   "Prototyped voice booking agents with Vapi and n8n, including awkward conversations.",
+   "Built a Python app around a language model running locally."
+  ],
+  "roles": [
+   "AI Automation Engineer",
+   "Applied AI Engineer",
+   "Forward Deployed Engineer",
+   "AI Agent Developer",
+   "Low-Code Developer"
+  ],
+  "projects": [
+   "voice",
+   "contentflow",
+   "ollama"
+  ]
+ },
+ {
+  "id": "data",
+  "name": "Data science and analytics",
+  "c": "#7be0b0",
+  "level": "MSc and coursework",
+  "line": "Asking a clear question of messy data and reporting the answer honestly.",
+  "proof": [
+   "Compared models on 307,511 lending records and tested on 61,502 held out.",
+   "Analysed 6,435 weekly sales records across 45 stores in Excel and Power BI."
+  ],
+  "roles": [
+   "Data Analyst",
+   "BI Analyst",
+   "Data Scientist",
+   "Insights Analyst",
+   "Risk Analytics Analyst"
+  ],
+  "projects": [
+   "research",
+   "walmart",
+   "notebooks"
+  ]
+ },
+ {
+  "id": "pm",
+  "name": "Project and agile delivery",
+  "c": "#ff8fb1",
+  "level": "Used at work",
+  "line": "Keeping scope, risks and next steps visible, so nobody is surprised.",
+  "proof": [
+   "Coordinated releases and priorities in Jira and Notion at Farmken.",
+   "Built a RAID log, stage gates and rollout plan for Project Falcon. CSM and CSPO, 2024."
+  ],
+  "roles": [
+   "IT Project Manager",
+   "Digital Project Manager",
+   "Scrum Master",
+   "Delivery Manager",
+   "PMO Analyst"
+  ],
+  "projects": [
+   "falcon",
+   "farmken"
+  ]
+ },
+ {
+  "id": "sw",
+  "name": "Software and IoT engineering",
+  "c": "#ffd23d",
+  "level": "Used at work",
+  "line": "Writing, connecting and debugging systems that run in the real world.",
+  "proof": [
+   "Helped take uptime from 78% to 96% across 530+ controllers.",
+   "Built modular Django and MySQL applications for stock, billing and payroll."
+  ],
+  "roles": [
+   "Python Developer",
+   "Django Developer",
+   "IoT Engineer",
+   "Integration Engineer",
+   "Application Support Engineer"
+  ],
+  "projects": [
+   "joules",
+   "farmken",
+   "hardware"
+  ]
+ },
+ {
+  "id": "gov",
+  "name": "Responsible AI and governance",
+  "c": "#c9b8ff",
+  "level": "MSc research",
+  "line": "Asking who is affected, who decides and what happens when the model is wrong.",
+  "proof": [
+   "MSc dissertation on explainable lending support, marked 78%.",
+   "Used SHAP explanations, fairness checks and human review as design requirements."
+  ],
+  "roles": [
+   "Responsible AI Analyst",
+   "AI Governance Analyst",
+   "Model Risk Analyst",
+   "Technology Risk Analyst"
+  ],
+  "projects": [
+   "research",
+   "vidur"
+  ]
+ },
+ {
+  "id": "kt",
+  "name": "Applied research and knowledge transfer",
+  "c": "#9fd6ff",
+  "level": "Published",
+  "line": "Moving an idea from a paper into something an organisation can use.",
+  "proof": [
+   "Seven publications across IoT, optimisation, healthcare and machine learning.",
+   "Research internship at IIT Kharagpur on monitoring fruit quality in transit."
+  ],
+  "roles": [
+   "KTP Associate",
+   "AI Research Assistant",
+   "Innovation Associate",
+   "Knowledge Exchange Associate"
+  ],
+  "projects": [
+   "research",
+   "iit"
+  ]
+ },
+ {
+  "id": "teach",
+  "name": "Teaching and enablement",
+  "c": "#d6ff3d",
+  "level": "7 years",
+  "line": "Helping people understand a tool well enough to use it without you.",
+  "proof": [
+   "Taught 1,000+ learners aged 8 to 71 across 11 countries.",
+   "Trained 49 teachers in India to run online coding classes."
+  ],
+  "roles": [
+   "AI Trainer",
+   "Technical Trainer",
+   "Associate Lecturer",
+   "Curriculum Developer",
+   "Learning Technologist"
+  ],
+  "projects": [
+   "learninguni",
+   "hardware"
+  ]
+ },
+ {
+  "id": "build",
+  "name": "Building from zero",
+  "c": "#ffb39a",
+  "level": "Startups and hackathons",
+  "line": "Getting from a blank board to something testable, quickly.",
+  "proof": [
+   "Won first place in a product pitch, and was selected from 200+ ideas for incubation.",
+   "Took part in three Belfast hackathons in 2026, building prototypes with Lovable."
+  ],
+  "roles": [
+   "Founder’s Associate",
+   "Venture Builder",
+   "Innovation Analyst",
+   "Product and Strategy Associate"
+  ],
+  "projects": [
+   "thryve",
+   "diagno",
+   "learninguni"
+  ]
+ }
+],
+
   systems: [
  {
   "id": "farm",
@@ -2057,6 +2359,13 @@ window.PORTFOLIO = {
       projects:['farmken','joules','walmart','notebooks','vidur'],
       scan:['Process mapping & gap analysis','Reads logs, APIs and SQL','Requirements devs and testers can use','Stakeholder interviews','Python, Power BI and Excel'],
       verdict:'Strong match' },
+    { id:'impl', tab:'Implementation & Solutions',
+      title:'From signed off to <em>actually used.</em>',
+      pitch:'A product only counts once people use it on an ordinary Tuesday. I can understand the problem, configure or build the answer, demonstrate it, and teach the team to run it without me.',
+      proofs:[['01','Farmken: workshops, demos, UAT and phased releases for five client organisations.'],['02','Smart Joules: supported 530+ live controllers across 37 sites, with runbooks and remote updates.'],['03','Seven years of teaching, so onboarding and training are part of the job, not an afterthought.']],
+      projects:['farmken','joules','voice'],
+      scan:['Requirements to rollout','APIs, SQL and integrations','Demos and user acceptance testing','Training for non-technical users','Support and root cause analysis'],
+      verdict:'Strong match' },
     { id:'pm', tab:'IT Project / Digital Transformation',
       title:'Stage gates, RAID logs and a team that <em>knows what’s next.</em>',
       pitch:'I like delivery that is boring in the best way: clear scope, visible risks, honest status. I have coordinated work across 37 live sites, run iterative releases on a 0→1 SaaS product and planned an AI rollout for a bank SteerCo.',
@@ -2141,7 +2450,7 @@ window.PORTFOLIO = {
   ],
 
   faq: [
-    {q:'What roles is Simran looking for?', a:'<ul><li>Product Owner / Product Manager</li><li>Technical Business Analyst</li><li>IT Project Manager / Digital Transformation</li><li>AI &amp; Technology Implementation Consultant</li></ul>Also interested in 2027 graduate schemes in product, AI and technology consulting.'},
+    {q:'What roles is Simran looking for?', a:'<ul><li>Product Owner / Product Manager</li><li>Technical Business Analyst</li><li>IT Project Manager / Digital Transformation</li><li>AI, Technology &amp; Implementation Consultant</li><li>Solutions Engineer and AI automation roles</li><li>KTP Associate and applied research</li></ul>Also interested in 2027 graduate schemes, and in part-time teaching or AI training. The skills board shows what each is based on.'},
     {q:'Where can she work?', a:'Anywhere in the UK. She is in Belfast right now and is open to relocating anywhere across the UK. On-site, hybrid or remote all work.'},
     {q:'Full-time or part-time?', a:'Full-time roles, and part-time or project-based work (Belfast on-site or UK remote) while finishing the MSc.'},
     {q:'Is she technical or a “product person”?', a:'Both, on purpose. Over a year as a software engineer on live IoT systems, two years building and managing a SaaS product, and an MSc in AI. She can read the logs and run the roadmap review.'},
@@ -2340,6 +2649,18 @@ function systems(){
   show(0);
 }
 
+/* ---------------- SKILLS BOARD ---------------- */
+function skills(){
+  const host=$('#skNotes'),panel=$('#skPanel'),C=D.capabilities;
+  host.innerHTML=C.map((k,i)=>`<button type="button" role="tab" class="sk-note" id="sk-${k.id}" aria-controls="skPanel" aria-selected="${!i}" tabindex="${i?-1:0}" style="--c:${k.c}" data-cursor="PICK"><strong>${esc(k.name)}</strong><small>${esc(k.level)}</small></button>`).join('');
+  const b=$$('.sk-note',host);
+  const show=(i,move)=>{const k=C[i];b.forEach((x,j)=>{x.setAttribute('aria-selected',j===i);x.tabIndex=j===i?0:-1;});panel.setAttribute('aria-labelledby','sk-'+k.id);panel.style.setProperty('--c',k.c);
+    panel.innerHTML=`<h3>${esc(k.name)}</h3><p class="sk-line">${esc(k.line)}</p><h4>Where I have done it</h4><ul>${k.proof.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="sk-links">${k.projects.map(x=>`<button type="button" data-project="${x}">${esc(byId[x].display)}</button>`).join('')}</div><h4>Roles this suits</h4><p class="sk-roles">${k.roles.map(esc).join(', ')}</p>`;
+    if(move&&innerWidth<=900)panel.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});};
+  b.forEach((x,i)=>{x.addEventListener('click',()=>show(i,true));x.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const j=(i+d+C.length)%C.length;show(j);b[j].focus();}});});
+  show(0);
+}
+
 /* ---------------- TRIAGE SIMULATOR ---------------- */
 function triage(){
   // 500 simulated people, 40 in difficulty, ranked by risk. Curve shaped so the top 10% holds 35% of cases.
@@ -2480,8 +2801,8 @@ function roles(){
     items.forEach((li,i)=>timers.push(setTimeout(()=>{li.classList.add('on');bar.style.width=((i+1)/items.length*100)+'%';},delay*(i+1))));
     timers.push(setTimeout(()=>{st.textContent='COMPLETE ✓';v.innerHTML=`${esc(r.verdict)} ✦<small>${items.length}/${items.length} requirements met · the scan is tongue-in-cheek, the evidence is not</small>`;},delay*(items.length+1)));
   };
-  tabs.addEventListener('click',e=>{const b=e.target.closest('.role-tab');if(!b)return;show(b.dataset.role);const r=b.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2,10,.9);});
-  tabs.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const all=$$('.role-tab');let i=all.findIndex(t=>t.getAttribute('aria-selected')==='true');i=(i+(e.key==='ArrowRight'?1:-1)+all.length)%all.length;all[i].focus();show(all[i].dataset.role);});
+  tabs.addEventListener('click',e=>{const b=e.target.closest('.role-tab');if(!b)return;started=true;show(b.dataset.role);const r=b.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2,10,.9);});
+  tabs.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const all=$$('.role-tab');let i=all.findIndex(t=>t.getAttribute('aria-selected')==='true');i=(i+(e.key==='ArrowRight'?1:-1)+all.length)%all.length;all[i].focus();started=true;show(all[i].dataset.role);});
   // start scan when visible
   let started=false;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;show(D.roles[0].id);}},{threshold:.3});
   io.observe($('#rolePanel'));
@@ -2621,7 +2942,7 @@ function dialogs(){
 function cmdk(){
   const dlg=$('#cmdk'),inp=$('#cmdInput'),list=$('#cmdList');
   const items=[
-    ['Key features (work)','#features','SECTION'],['How the systems work (technical)','#systems','SECTION'],['Try the triage slider','#research','INTERACTIVE'],['Which Simran do you need?','#roles','SECTION'],['Release notes (career)','#release','SECTION'],['Extended library','#library','SECTION'],['Research & publications','#research','SECTION'],['Moments wall','#moments','SECTION'],['Stress test','#stress','INTERACTIVE'],['FAQ & known issues','#faq','SECTION'],['Toolkit & certifications','#toolkit','SECTION'],['Checkout / contact','#checkout','SECTION'],
+    ['Key features (work)','#features','SECTION'],['How the systems work (technical)','#systems','SECTION'],['Try the triage slider','#research','INTERACTIVE'],['What I can take on (skills)','#skills','SECTION'],['Which Simran do you need?','#roles','SECTION'],['Release notes (career)','#release','SECTION'],['Extended library','#library','SECTION'],['Research & publications','#research','SECTION'],['Moments wall','#moments','SECTION'],['Stress test','#stress','INTERACTIVE'],['FAQ & known issues','#faq','SECTION'],['Toolkit & certifications','#toolkit','SECTION'],['Checkout / contact','#checkout','SECTION'],
     ['Email Simran','mail','ACTION'],['Copy email address','copy','ACTION'],['Open LinkedIn','li','ACTION'],['Throw confetti','confetti','ACTION'],
     ...D.projects.map(p=>[p.display,'p:'+p.id,p.category])
   ];
@@ -2684,7 +3005,7 @@ function eggs(){
 
 /* ---------------- INIT ---------------- */
 function init(){
-  marquees();specs();features();systems();triage();roles();releases();library();pubs();wall();stress();faq();toolkit();contact();
+  marquees();specs();features();systems();skills();triage();roles();releases();library();pubs();wall();stress();faq();toolkit();contact();
   hero();cart();dialogs();cmdk();header();reveal();counters();cursor();magnetic();eggs();
   loader();
 }

@@ -30,6 +30,7 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 |---|---|
 | 🧭 Product Owner / Product Manager | Took a B2B SaaS product from discovery to early customers |
 | 🔍 Technical Business Analyst | Turn "we just do it this way" into acceptance criteria |
+| 🧩 Implementation Consultant / Solutions Engineer | Workshops, demos, UAT and training for five client organisations |
 | 🗂️ IT Project Manager / Digital Transformation | Stage gates, RAID logs, honest status updates |
 | 🤖 AI & Technology Implementation Consultant | Explainable ML research, n8n agents, and I teach GenAI |
 
@@ -59,6 +60,7 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 | 📋 **Spec sheet** | The tech specs of a human, with numbers that count up |
 | 🎞️ **Key features** | Headline projects you scroll through sideways, each opening a full case study |
 | ⚙️ **How the systems work** | Run a record through four systems, step by step, with the engineering decisions and code sketches |
+| 🗒️ **What I can take on** | Twelve skills on a board, each with proof and the roles it suits |
 | 🎯 **Which Simran do you need?** | Pick the role you're hiring for and get the evidence plus a (tongue-in-cheek) compatibility scan |
 | 📝 **Release notes** | My career as version history, from v0.1 to v4.5 |
 | 📚 **Extended library** | Teardowns, AI agents, data analysis, engineering labs and one deliberately wild fintech idea |
@@ -102,6 +104,7 @@ window.PORTFOLIO = {
 |---|---|
 | `projects` | Case studies. `feature: true` puts a project in the sideways slides; `false` puts it in the library |
 | `systems` | The technical walkthroughs: flow, decisions and code |
+| `capabilities` | The skills board: proof, projects and matching roles |
 | `roles` | The "Which Simran do you need?" tabs |
 | `releases` | The career timeline |
 | `stats`, `specs` | The spec sheet |

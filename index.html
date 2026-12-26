@@ -916,6 +916,33 @@ h1,h2,h3,h4,.stat-num,.hero-name,.foot-big{letter-spacing:-.03em}
 .board-stage{padding-bottom:0}
 .hero-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0}
 .hero-tags li{background:#1a3d5e;border:1px solid #34587a;color:#dbe4ee;border-radius:4px;padding:6px 11px;font-size:15px;font-weight:500}
+/* interactive systems + triage */
+.pipe li{padding:0;transition:background .25s,box-shadow .25s}
+.pipe li button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;text-align:left;padding:18px 16px 20px;border-radius:6px}
+.pipe li button:hover{box-shadow:inset 0 0 0 2px #1f6feb}
+.pipe li.done,.pipe li.done:last-child{background:#1c6f6b;color:#fff}.pipe li.done small{color:#dcf3f0}
+.pipe li.now,.pipe li.now:last-child{background:#0a5cd8;color:#fff;box-shadow:0 0 0 4px rgba(10,92,216,.25)}.pipe li.now small{color:#e3edff}
+.runner{display:flex;gap:24px;align-items:flex-start;margin:24px 0 4px}
+.runner .btn{flex:none;font-size:16px}.runner .btn:disabled{opacity:.6;cursor:default}
+.runlog{list-style:none;margin:0;padding:9px 0 0;font-size:16.5px;line-height:1.75;color:#33485c;min-height:3.4em}
+.runlog b{color:var(--hot);display:inline-block;min-width:4em}
+.tri{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);margin-top:72px;align-items:start}
+.tri h3{font-size:clamp(28px,3vw,44px);margin:0 0 12px;font-weight:700}
+.tri p{color:#c2d0de;font-size:17px;line-height:1.6;margin:0;max-width:56ch}
+.tri label{display:block;margin:26px 0 10px;font-size:18px}.tri label b{color:#5fd0c5;font-size:24px;font-variant-numeric:tabular-nums}
+.tri input{width:100%;height:32px;accent-color:#1f6feb;cursor:pointer;touch-action:pan-y}
+.tri dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}
+.tri dt{font-size:15px;color:#b6c7d8;line-height:1.35;min-height:2.7em}.tri dd{margin:4px 0 0;font-family:var(--head);font-weight:700;font-size:clamp(24px,2.3vw,34px);letter-spacing:-.03em}
+.tri #triSay{color:#eef2f6;min-height:3.2em}
+.tri-dots{display:grid;grid-template-columns:repeat(25,1fr);gap:5px}
+.tri-dots i{aspect-ratio:1;border-radius:50%;background:#1a3d5e;transition:background .2s}
+.tri-dots i.seen{background:#3f74b8}.tri-dots i.hit{background:#5fd0c5}.tri-dots i.miss{background:#ff6b6b}
+.tri-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 10px;padding:0;font-size:15.5px}
+.tri-key li::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:#3f74b8}
+.tri-key .hit::before{background:#5fd0c5}.tri-key .miss::before{background:#ff6b6b}
+.tri .tri-note{font-size:15px;color:#9db3c8}
+@media (max-width:900px){.tri{grid-template-columns:minmax(0,1fr)}.runner{flex-direction:column;gap:8px}}
+@media (max-width:640px){.tri-dots{gap:3px}.tri dl{gap:12px}}
 </style>
 </head>
 <body>
@@ -1109,6 +1136,21 @@ h1,h2,h3,h4,.stat-num,.hero-name,.foot-big{letter-spacing:-.03em}
         <div class="res-arrow" aria-hidden="true">↓</div>
         <div class="res-step final"><b>04</b><div><strong>Human decision</strong><small>support officer in control</small></div></div>
         <div class="res-flow-foot">A model output is not an automated action.</div>
+      </div>
+    </div>
+    <div class="tri">
+      <div class="tri-copy">
+        <h3>Try the trade-off</h3>
+        <p>A team can only contact so many people. Move the slider to set the limit and see who a risk ranking finds, and who it misses.</p>
+        <label for="triCap">Team can contact <b id="triPct">10%</b> of people</label>
+        <input type="range" id="triCap" min="2" max="60" step="1" value="10" data-cursor="DRAG">
+        <dl><div><dt>People found</dt><dd id="triFound"></dd></div><div><dt>People missed</dt><dd id="triMiss"></dd></div><div><dt>Found by picking at random</dt><dd id="triRand"></dd></div></dl>
+        <p id="triSay" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="tri-dots" id="triDots" aria-hidden="true"></div>
+        <ul class="tri-key"><li class="hit">Needed help, found</li><li class="miss">Needed help, missed</li><li class="seen">Contacted, no difficulty</li></ul>
+        <p class="tri-note">500 simulated people, not real customers. The ranking is shaped to match my test result at 10%; the rest of the curve is illustrative.</p>
       </div>
     </div>
     <div class="pubs-head reveal">
@@ -2139,12 +2181,33 @@ function systems(){
   const btns=$$('.sys-tab',tabs);
   const show=i=>{const x=D.systems[i];btns.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;});panel.setAttribute('aria-labelledby','sys-'+x.id);
     panel.innerHTML=`<div class="sys-top"><h3>${esc(x.title)}</h3><p>${esc(x.intro)}</p></div>
-      <ol class="pipe" style="--n:${x.flow.length}">${x.flow.map(([a,b])=>`<li><strong>${esc(a)}</strong><small>${esc(b)}</small></li>`).join('')}</ol>
+      <ol class="pipe" style="--n:${x.flow.length}">${x.flow.map(([a,b],k)=>`<li><button type="button" data-step="${k}" data-cursor="INSPECT"><strong>${esc(a)}</strong><small>${esc(b)}</small></button></li>`).join('')}</ol>
+      <div class="runner"><button class="btn btn-hot btn-sm" id="runSys" type="button" data-cursor="RUN">Run a record through it</button><ol class="runlog" id="runLog" aria-live="polite"><li>Example run. Press the button, or select any step.</li></ol></div>
       <p class="sys-side"><b>Around it:</b> ${esc(x.around)}</p>
       <div class="sys-cols"><div><h4>Engineering decisions</h4><ul class="sys-dec">${x.decisions.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul><button class="sys-open" data-project="${x.project}">Open the ${esc(x.tab)} case study</button></div>
       <div><h4>${esc(x.codeTitle)}</h4><div class="codebox"><pre tabindex="0"><code>${paint(x.code)}</code></pre></div><p class="code-note">A simplified sketch written for this page. It shows the idea, not the original source.</p></div></div>`;};
-  btns.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const k=(i+d+btns.length)%btns.length;show(k);btns[k].focus();}});});
+  const LOGS={"farm": ["Lot 0427 scanned, 120 bags, gate pass opened", "Stock balance updated and release checked", "Movement and invoice line saved against lot 0427", "Chamber view and accounts both show the change"], "iot": ["Site 12: 14 controllers listed", "Registers requested from all 14", "13 answered, 1 timed out, nobody waited for it", "Site 12 shows one controller offline", "Network fault raised and sent to the network team"], "ml": ["One application loaded", "Missing fields flagged, placeholder replaced", "Scored by the chosen gradient-boosted model", "Score checked against held-out performance", "Top reasons for the score listed", "Officer reads the reasons and chooses what happens"], "llm": ["Prompt prepared", "Request sent to localhost, nothing leaves the machine", "Model starts generating", "First words appear before the reply is finished"]};
+  let timer=0;const stop=()=>clearTimeout(timer);
+  const step=k=>{const id=btns.find(b=>b.getAttribute('aria-selected')==='true').id.slice(4);$$('.pipe li',panel).forEach((l,i)=>{l.classList.toggle('now',i===k);l.classList.toggle('done',i<k);});return `<li><b>Step ${k+1}</b> ${esc(LOGS[id][k])}</li>`;};
+  panel.addEventListener('click',e=>{const one=e.target.closest('[data-step]'),run=e.target.closest('#runSys');
+    if(one){stop();$('#runSys').disabled=false;$('#runLog').innerHTML=step(+one.dataset.step);}
+    if(run){stop();run.disabled=true;const log=$('#runLog'),n=$$('.pipe li',panel).length;log.innerHTML='';let k=0;
+      const go=()=>{if(k<n){log.insertAdjacentHTML('beforeend',step(k++));timer=setTimeout(go,RM?0:750);}else{$$('.pipe li',panel).forEach(l=>{l.classList.remove('now');l.classList.add('done');});run.disabled=false;run.textContent='Run it again';}};go();}});
+  btns.forEach((b,i)=>{b.addEventListener('click',()=>{stop();show(i);});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const k=(i+d+btns.length)%btns.length;stop();show(k);btns[k].focus();}});});
   show(0);
+}
+
+/* ---------------- TRIAGE SIMULATOR ---------------- */
+function triage(){
+  // 500 simulated people, 40 in difficulty, ranked by risk. Curve shaped so the top 10% holds 35% of cases.
+  const N=500,P=40,E=Math.log(.351)/Math.log(.1),pos=new Set();
+  for(let i=1;i<=P;i++){let k=Math.floor(Math.pow((i-.5)/P,1/E)*N);while(pos.has(k))k++;pos.add(Math.min(N-1,k));}
+  const host=$('#triDots');host.innerHTML='<i></i>'.repeat(N);const dots=[...host.children],inp=$('#triCap');
+  const upd=()=>{const c=+inp.value,k=Math.round(N*c/100);let f=0;
+    dots.forEach((d,i)=>{const p=pos.has(i),t=i<k;if(p&&t)f++;d.className=p?(t?'hit':'miss'):(t?'seen':'');});
+    $('#triPct').textContent=c+'%';$('#triFound').textContent=f+' of '+P;$('#triMiss').textContent=P-f;$('#triRand').textContent=Math.round(P*c/100);
+    $('#triSay').textContent=c<=5?'A very small team. Ranking matters most here, and most cases are still missed.':c<=15?'A realistic outreach limit. The ranking finds several times more people than picking at random.':c<=35?'More people found, but each extra call finds fewer of them.':'Most cases are found, at the cost of contacting many people who did not need it.';};
+  inp.addEventListener('input',upd);upd();
 }
 
 /* ---------------- DRAG ---------------- */
@@ -2413,7 +2476,7 @@ function dialogs(){
 function cmdk(){
   const dlg=$('#cmdk'),inp=$('#cmdInput'),list=$('#cmdList');
   const items=[
-    ['Key features (work)','#features','SECTION'],['How the systems work (technical)','#systems','SECTION'],['Which Simran do you need?','#roles','SECTION'],['Release notes (career)','#release','SECTION'],['Extended library','#library','SECTION'],['Research & publications','#research','SECTION'],['Moments wall','#moments','SECTION'],['Stress test','#stress','INTERACTIVE'],['FAQ & known issues','#faq','SECTION'],['Toolkit & certifications','#toolkit','SECTION'],['Checkout / contact','#checkout','SECTION'],
+    ['Key features (work)','#features','SECTION'],['How the systems work (technical)','#systems','SECTION'],['Try the triage slider','#research','INTERACTIVE'],['Which Simran do you need?','#roles','SECTION'],['Release notes (career)','#release','SECTION'],['Extended library','#library','SECTION'],['Research & publications','#research','SECTION'],['Moments wall','#moments','SECTION'],['Stress test','#stress','INTERACTIVE'],['FAQ & known issues','#faq','SECTION'],['Toolkit & certifications','#toolkit','SECTION'],['Checkout / contact','#checkout','SECTION'],
     ['Email Simran','mail','ACTION'],['Copy email address','copy','ACTION'],['Open LinkedIn','li','ACTION'],['Throw confetti','confetti','ACTION'],
     ...D.projects.map(p=>[p.display,'p:'+p.id,p.category])
   ];
@@ -2476,7 +2539,7 @@ function eggs(){
 
 /* ---------------- INIT ---------------- */
 function init(){
-  marquees();specs();features();systems();roles();releases();library();pubs();wall();stress();faq();toolkit();contact();
+  marquees();specs();features();systems();triage();roles();releases();library();pubs();wall();stress();faq();toolkit();contact();
   hero();cart();dialogs();cmdk();header();reveal();counters();cursor();magnetic();eggs();
   loader();
 }

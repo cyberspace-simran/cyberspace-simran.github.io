@@ -58,11 +58,11 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 | 🚀 **Launch hero** | 530 controllers across 37 sites come back online, and you can fix the rest yourself |
 | 📋 **Spec sheet** | The tech specs of a human, with numbers that count up |
 | 🎞️ **Key features** | Headline projects you scroll through sideways, each opening a full case study |
-| ⚙️ **How the systems work** | Data flows, engineering decisions and code sketches for four systems |
+| ⚙️ **How the systems work** | Run a record through four systems, step by step, with the engineering decisions and code sketches |
 | 🎯 **Which Simran do you need?** | Pick the role you're hiring for and get the evidence plus a (tongue-in-cheek) compatibility scan |
 | 📝 **Release notes** | My career as version history, from v0.1 to v4.5 |
 | 📚 **Extended library** | Teardowns, AI agents, data analysis, engineering labs and one deliberately wild fintech idea |
-| 🔬 **Research** | Human-in-the-loop ML, plus seven publications |
+| 🔬 **Research** | Human-in-the-loop ML with a triage slider to try, plus seven publications |
 | 📌 **Moments wall** | Hackathons, volunteering, talks and pitches in one place |
 | 🦆 **Stress test** | Throw a workplace problem at me, or consult the rubber duck |
 | 🐛 **FAQ & known issues** | Recruiter questions answered, plus a very honest bug list |

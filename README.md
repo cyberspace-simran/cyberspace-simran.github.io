@@ -6,7 +6,7 @@
 
 *The product manager who can also read the logs.*
 
-[![Live site](https://img.shields.io/badge/Live%20site-cyberspace--simran.github.io-ff4f1f?style=for-the-badge)](https://cyberspace-simran.github.io)
+[![Live site](https://img.shields.io/badge/Live%20site-cyberspace--simran.github.io-1f6feb?style=for-the-badge)](https://cyberspace-simran.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's%20chat-15130f?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/simran-techie)
 [![Email](https://img.shields.io/badge/Email-skumari01%40qub.ac.uk-2d46ff?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:skumari01@qub.ac.uk)
 
@@ -55,14 +55,15 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 
 | Section | What it does |
 |---|---|
-| 🚀 **Launch hero** | Letters react to your cursor, the product box tilts, and the stickers can be dragged |
+| 🚀 **Launch hero** | 530 controllers across 37 sites come back online, and you can fix the rest yourself |
 | 📋 **Spec sheet** | The tech specs of a human, with numbers that count up |
 | 🎞️ **Key features** | Headline projects you scroll through sideways, each opening a full case study |
+| ⚙️ **How the systems work** | Data flows, engineering decisions and code sketches for four systems |
 | 🎯 **Which Simran do you need?** | Pick the role you're hiring for and get the evidence plus a (tongue-in-cheek) compatibility scan |
 | 📝 **Release notes** | My career as version history, from v0.1 to v4.5 |
 | 📚 **Extended library** | Teardowns, AI agents, data analysis, engineering labs and one deliberately wild fintech idea |
 | 🔬 **Research** | Human-in-the-loop ML, plus seven publications |
-| 📌 **Moments wall** | Hackathons, volunteering, talks and pitches on cards you can drag around |
+| 📌 **Moments wall** | Hackathons, volunteering, talks and pitches in one place |
 | 🦆 **Stress test** | Throw a workplace problem at me, or consult the rubber duck |
 | 🐛 **FAQ & known issues** | Recruiter questions answered, plus a very honest bug list |
 | 🧾 **Checkout** | Add me to your team. Total due today: one conversation |
@@ -74,7 +75,7 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 - Type **`hire`** anywhere on the page 🎉
 - Type **`duck`** 🦆
 - Press **`Ctrl` / `⌘` + `K`** for quick search
-- Click the **product box** in the hero
+- Fix **all 530 controllers** in the hero
 - Try to order **more than one Simran** at checkout
 - Open your browser **console** 👀
 
@@ -83,8 +84,8 @@ This is my portfolio, built as a product launch. You are not reading a CV. You a
 ## 🛠️ How it's built
 
 - **One file.** `index.html` holds all the HTML, CSS and JavaScript. No build step, no framework, no dependencies.
-- **Fonts:** Bricolage Grotesque, Instrument Serif and JetBrains Mono, from Google Fonts.
-- **Interactions:** a custom cursor with labels, magnetic buttons, scroll-driven sideways slides, drag-and-drop, and confetti.
+- **Fonts:** Red Hat Display, Hanken Grotesk and JetBrains Mono, from Google Fonts.
+- **Interactions:** a custom cursor with labels, magnetic buttons, scroll-driven sideways slides, a live controller board, and confetti.
 - **Accessible by default:** keyboard navigation, focus states, screen-reader labels, and a calm version for anyone with *reduce motion* switched on. The custom cursor switches itself off on touch screens.
 
 ---
@@ -100,6 +101,7 @@ window.PORTFOLIO = {
 | Key | Controls |
 |---|---|
 | `projects` | Case studies. `feature: true` puts a project in the sideways slides; `false` puts it in the library |
+| `systems` | The technical walkthroughs: flow, decisions and code |
 | `roles` | The "Which Simran do you need?" tabs |
 | `releases` | The career timeline |
 | `stats`, `specs` | The spec sheet |
